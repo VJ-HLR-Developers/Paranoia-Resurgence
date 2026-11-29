@@ -1118,7 +1118,7 @@ function ENT:OnDamaged(dmginfo, hitgroup, status)
             end
         end
         -- Modified cover mechanic to play transition anims
-    elseif status == "PostDamage" and VJ.AnimExists(self, ACT_GET_DOWN_CROUCH) and VJ.AnimExists(self, ACT_GET_UP_STAND) then
+    elseif status == "PostDamage" and !self.PKM_Gunner and VJ.AnimExists(self, ACT_GET_DOWN_CROUCH) and VJ.AnimExists(self, ACT_GET_UP_STAND) then
         local curTime = CurTime()
         local eneData = self.EnemyData
         if self.CombatDamageResponse and IsValid(eneData.Target) and curTime > self.NextCombatDamageResponseT and !self.IsFollowing and !self.AttackType and !self:IsBusy() and curTime > self.TakingCoverT and eneData.Visible and self:GetWeaponState() != VJ.WEP_STATE_RELOADING and eneData.Distance < self.Weapon_MaxDistance then
