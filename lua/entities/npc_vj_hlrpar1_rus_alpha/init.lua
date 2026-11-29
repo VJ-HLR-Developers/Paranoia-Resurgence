@@ -899,21 +899,32 @@ function ENT:OnThinkActive()
     -- If we're blocked by an ally, say blocked lines
     local curTime = CurTime()
     if curTime > self.Soldier_NextBlockedT and self:GetCurGoalType() != 0 then
-        timer.Simple(1, function()
+        timer.Create("VJ_PARR_Blocked" .. self:EntIndex(), 1, 1, function()
             if IsValid(self) then
                 local myCenterPos = self:GetPos() + self:OBBCenter()
+                local myForward = self:GetForward()
                 local tr = util.TraceLine({
                     start = myCenterPos,
-                    endpos = myCenterPos + self:GetForward() * 128,
+                    endpos = myCenterPos + myForward * 150,
                     mins = self:OBBMins(),
                     maxs = self:OBBMaxs(),
                     filter = self
                 })
                 if tr.Hit then
                     local ent = tr.Entity
-                    if IsValid(ent) and ent.VJ_ID_Living and !ent.IsGuard and self.FollowData.Target != ent and self:IsInViewCone(ent:GetPos()) and ((ent:IsNPC() and !ent:IsMoving()) or (ent:IsPlayer() and ent:GetVelocity():Length() <= 0 and !VJ_CVAR_IGNOREPLAYERS) or (ent:IsNextBot() and wnt.loco:GetVelocity():Length() <= 0)) and (self:Disposition(ent) == D_LI or self:Disposition(ent) == D_NU) then
+                    local dotForward = myForward:Dot(ent:GetPos())
+                    if IsValid(ent) and dotForward > 0.5 and ent.VJ_ID_Living and self.FollowData.Target != ent and self:IsInViewCone(ent:GetPos()) and ((ent:IsNPC() and !ent:IsMoving()) or (ent:IsPlayer() and ent:GetVelocity():Length() <= 0 and !VJ_CVAR_IGNOREPLAYERS) or (ent:IsNextBot() and ent.loco:GetVelocity():Length() <= 0)) and (self:Disposition(ent) == D_LI or self:Disposition(ent) == D_NU) then
                         self:PlaySoundSystem("Speech", self.SoundTbl_YieldToPlayer)
                         //PrintMessage(HUD_PRINTCENTER, VJ.GetName(ent) .. ", you're in my way.")
+                        if ent.IsVJBaseSNPC then
+                            local moveCheck = VJ.PICK(VJ.TraceDirections(ent, "Quick", 50, true, false, 4, true, true))
+                            if moveCheck then
+                                if ent.IsGuard then ent.GuardData.Position = moveCheck; ent.GuardData.Direction = moveCheck + ent:GetForward() * 51 end
+                                ent:SetLastPosition(moveCheck)
+                                ent.NextChaseTime = curTime + 1
+                                ent:SCHEDULE_GOTO_POSITION("TASK_WALK_PATH", function(x) x:EngTask("TASK_FACE_ENEMY", 0) x.CanShootWhenMoving = true x.TurnData = {Type = VJ.FACE_ENEMY} end)
+                            end
+                        end
                     end
                 end
             end
@@ -921,6 +932,35 @@ function ENT:OnThinkActive()
         self.Soldier_NextBlockedT = curTime + math_rand(2, 3)
     end
 end
+
+/*function ENT:OnMaintainRelationships(ent, calculatedDisp, entDist)
+    if !self.SoundTbl_YieldToPlayer then return end
+    -- Tell the ally that they are in our way
+    local curTime = CurTime()
+    if calculatedDisp == D_LI and curTime > self.Soldier_NextBlockedT and self:GetCurGoalType() != 0 then
+        local aimVec = self:GetForward()
+        local dotForward = aimVec:Dot(ent:GetPos())
+        if dotForward < -0.5 and entDist <= 150 then
+            timer.Create("VJ_PARR_Blocked" .. self:EntIndex(), 1, 1, function()
+                if IsValid(self) and IsValid(ent) and !ent.IsGuard and self.FollowData.Target != ent and ((ent:IsNPC() and !ent:IsMoving()) or (ent:IsPlayer() and ent:GetVelocity():Length() <= 0) or (ent:IsNextBot() and ent.loco:GetVelocity():Length() <= 0)) then
+                    self:PlaySoundSystem("YieldToPlayer", self.SoundTbl_YieldToPlayer)
+                    //PrintMessage(HUD_PRINTCENTER, VJ.GetName(ent) .. ", you're in my way.")
+                    if ent.IsVJBaseSNPC then
+                        local moveCheck = VJ.PICK(VJ.TraceDirections(ent, "Quick", 50, true, false, 4, true, true))
+                        if moveCheck then
+                            ent:StopMoving()
+                            if ent.IsGuard then ent.GuardData.Position = moveCheck; ent.GuardData.Direction = moveCheck + ent:GetForward() * 51 end
+                            ent:SetLastPosition(moveCheck)
+                            ent.NextChaseTime = curTime + 1
+                            ent:SCHEDULE_GOTO_POSITION("TASK_WALK_PATH", function(x) x:EngTask("TASK_FACE_ENEMY", 0) x.CanShootWhenMoving = true x.TurnData = {Type = VJ.FACE_ENEMY} end)
+                        end
+                    end
+                end
+            end)
+        end
+        self.Soldier_NextBlockedT = curTime + math_rand(2, 3)
+    end
+end*/
 
 /*function ENT:SelectSchedule()
     self.BaseClass.SelectSchedule(self)
@@ -1114,8 +1154,8 @@ function ENT:OnFlinch(dmginfo, hitgroup, status)
             self.FlinchChance = 14
             self.AnimTbl_Flinch = ACT_SMALL_FLINCH
         end
-		-- Gunner shouldn't flinch
-		return self.PKM_Gunner
+        -- Gunner shouldn't flinch
+        return self.PKM_Gunner
     end
 end
 
