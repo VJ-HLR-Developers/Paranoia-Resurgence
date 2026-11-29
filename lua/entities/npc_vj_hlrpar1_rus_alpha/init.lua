@@ -997,13 +997,14 @@ function ENT:OnAlert(ent)
             if self.SoundTbl_AlertMonster then
                 self:PlaySoundSystem("Alert", self.SoundTbl_AlertMonster)
             end
-            if math_random(1, 2) == 1 and VJ.AnimExists(self, ACT_SIGNAL_GROUP) then self:PlayAnim(ACT_SIGNAL_GROUP, true, false, true) end
+            if math_random(1, 2) == 1 and !self.PKM_Gunner and VJ.AnimExists(self, ACT_SIGNAL_GROUP) then self:PlayAnim(ACT_SIGNAL_GROUP, true, false, true) end
             return
         end
     end
 end
 
 function ENT:OnDangerDetected(dangerType, data)
+    if self.PKM_Gunner then return end
     if math_random(1, 3) == 1 and self:DoCoverTrace(self:GetPos() + self:OBBCenter(), self.EnemyData.Target:EyePos()) and VJ.AnimExists(self, ACT_COWER) then
         self:PlayAnim(ACT_COWER, true, false)
         self:SetState(VJ_STATE_ONLY_ANIMATION_NOATTACK)
