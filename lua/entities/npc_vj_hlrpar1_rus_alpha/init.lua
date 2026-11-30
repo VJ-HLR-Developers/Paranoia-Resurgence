@@ -1005,7 +1005,8 @@ end
 
 function ENT:OnDangerDetected(dangerType, data)
     if self.PKM_Gunner then return end
-    if math_random(1, 3) == 1 and self:DoCoverTrace(self:GetPos() + self:OBBCenter(), self.EnemyData.Target:EyePos()) and VJ.AnimExists(self, ACT_COWER) then
+    local ene = self.EnemyData.Target
+    if math_random(1, 3) == 1 and IsValid(ene) and self:DoCoverTrace(self:GetPos() + self:OBBCenter(), ene:EyePos()) and VJ.AnimExists(self, ACT_COWER) then
         self:PlayAnim(ACT_COWER, true, false)
         self:SetState(VJ_STATE_ONLY_ANIMATION_NOATTACK)
         timer.Simple(VJ.AnimDuration(self, ACT_COWER), function() if IsValid(self) then self:SetState() end end)
