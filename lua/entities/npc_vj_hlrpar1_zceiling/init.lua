@@ -33,5 +33,5 @@ function ENT:Zombie_Voice()
 end
 
 function ENT:Zombie_Init()
-    self:SetCollisionBounds(Vector(18, 18, 80), Vector(-18, -18, 0))
+    self:SetCollisionBounds(Vector(18, 18, 102), Vector(-18, -18, 0))
 end
