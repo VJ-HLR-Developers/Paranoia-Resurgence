@@ -5,22 +5,22 @@ SWEP.PrintName = "PKM"
 SWEP.Author = "Darkborn"
 SWEP.Contact = "http://steamcommunity.com/groups/vrejgaming"
 SWEP.Category = "Paranoia Resurgence"
-    -- NPC Settings
+-- NPC Settings
 SWEP.NPC_NextPrimaryFire = false
 SWEP.NPC_ReloadSound = "vj_hlr/null.wav"
 SWEP.NPC_CanBePickedUp = false
-    -- Main Settings
+-- Main Settings
 SWEP.MadeForNPCsOnly = true
 SWEP.WorldModel = "models/vj_parr/par2/weapons/world_pkm.mdl"
 SWEP.HoldType = "ar2"
-    -- World Model
+-- World Model
 SWEP.WorldModelOffsetParams = {
     Enabled = true,
     Bone = "Bip01 R Hand",
     Pos = Vector(7.236, 3.76, -4.532),
     Ang = Angle(1.813, -154.987, -4.154)
 }
-    -- Primary Fire
+-- Primary Fire
 SWEP.Primary.Damage = 12
 SWEP.Primary.ClipSize = 100
 SWEP.Primary.Ammo = "SMG1"
