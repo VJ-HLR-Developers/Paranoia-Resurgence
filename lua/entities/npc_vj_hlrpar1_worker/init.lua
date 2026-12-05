@@ -384,7 +384,6 @@ function ENT:Civilian_OnThink()
 end
 
 function ENT:OnThinkActive()
-    if !self.SoundTbl_YieldToPlayer then return end
     -- If we're blocked by an ally, say blocked lines
     local curTime = CurTime()
     if curTime > self.Civilian_NextBlockedT and self:GetCurGoalType() != 0 then
@@ -403,7 +402,7 @@ function ENT:OnThinkActive()
                     local ent = tr.Entity
                     local dotForward = myForward:Dot(ent:GetPos())
                     if IsValid(ent) and dotForward > 0.5 and ent.VJ_ID_Living and self.FollowData.Target != ent and self:IsInViewCone(ent:GetPos()) and ((ent:IsNPC() and !ent:IsMoving()) or (ent:IsPlayer() and ent:GetVelocity():Length() <= 0 and !VJ_CVAR_IGNOREPLAYERS) or (ent:IsNextBot() and ent.loco:GetVelocity():Length() <= 0)) and (self:Disposition(ent) == D_LI or self:Disposition(ent) == D_NU) then
-                        self:PlaySoundSystem("Speech", self.SoundTbl_YieldToPlayer)
+                        if self.SoundTbl_YieldToPlayer then self:PlaySoundSystem("Speech", self.SoundTbl_YieldToPlayer) end
                         //PrintMessage(HUD_PRINTCENTER, VJ.GetName(ent) .. ", you're in my way.")
                         if ent.IsVJBaseSNPC then
                             local moveCheck = VJ.PICK(VJ.TraceDirections(ent, "Quick", 50, true, false, 4, true, true))
