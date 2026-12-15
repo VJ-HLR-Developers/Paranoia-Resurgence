@@ -162,7 +162,7 @@ function ENT:OnThinkActive()
     local eneData = self.EnemyData
     local ene = eneData.Target
     local controlled = self.VJ_Controlled
-    local ply = self.VJ_Controlled and self.VJ_Controller:GetPlayer()
+    local ply = controlled and self.VJ_Controller:GetPlayer()
     -- Spawn zombies during combat
     if IsValid(ene) and !self.Dead and curTime > self.Brain_NextZombieSpawnT and ((!controlled) or (controlled and ply:KeyDown(IN_JUMP))) then
         for i = 1, 4 do
