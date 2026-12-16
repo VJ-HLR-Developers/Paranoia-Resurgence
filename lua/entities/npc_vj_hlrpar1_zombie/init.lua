@@ -331,6 +331,13 @@ function ENT:OnThinkActive()
     end
 end
 
+function ENT:OnAlert(ent)
+    if self:IsBusy() or self.VJ_Controlled or !VJ.AnimExists(self, "tantrum") then return end
+    if math_random(1, 3) == 1 then
+        self:PlayAnim("tantrum", true, false, true)
+    end
+end
+
 function ENT:OnMeleeAttack(status, enemy)
     if !VJ.AnimExists(self, ACT_MELEE_ATTACK2) then return end
     if status == "Init" and self.Zombie_Type == 0 then
