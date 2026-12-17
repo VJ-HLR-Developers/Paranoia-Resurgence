@@ -483,8 +483,9 @@ VJ.AddConVar("VJ_PARR_Hostile_Terrorists", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIF
 VJ.AddConVar("VJ_PARR_Friendly_Clones", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
 VJ.AddConVar("VJ_PARR_Zombie_BreakDoors", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
 VJ.AddConVar("VJ_PARR_Zombie_Infection", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_PARR_DropWeapon", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+//VJ.AddConVar("VJ_PARR_DropWeapon", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
 VJ.AddConVar("VJ_PARR_Brain_Par2", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_PARR_Zombie_InfectionChance", 2, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
 VJ.AddConVar("VJ_PARR_Brain_MaxDistance", 2000, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
 
 -- Configure Menu
@@ -504,7 +505,7 @@ if CLIENT then
             end
             panel:Help("#vjbase.menu.general.admin.only"):SetFont("VJ_PARR_Font")
             panel:Help("#vjbase.menu.general.npc.note.future"):SetFont("VJ_PARR_Font")
-            panel:AddControl("Button", {Text = "#vjbase.menu.general.reset.everything", Command = "VJ_PARR_Hostile_Russians 0\nVJ_PARR_Hostile_Terrorists 0\nVJ_PARR_Friendly_Clones 0\nVJ_PARR_Brain_Par2 0\nVJ_PARR_DropWeapon 1\nVJ_PARR_Brain_MaxDistance 2000"}):SetFont("VJ_PARR_Font")
+            panel:AddControl("Button", {Text = "#vjbase.menu.general.reset.everything", Command = "VJ_PARR_Hostile_Russians 0\nVJ_PARR_Hostile_Terrorists 0\nVJ_PARR_Friendly_Clones 0\nVJ_PARR_Brain_Par2 0\nVJ_PARR_DropWeapon 1\nVJ_PARR_Brain_MaxDistance 2000\nVJ_PARR_Zombie_InfectionChance 2"}):SetFont("VJ_PARR_Font")
             panel:Help("Server-Side Options:"):SetFont("VJ_PARR_Font")
             panel:CheckBox("Russians Are Hostile?", "VJ_PARR_Hostile_Russians").Label:SetFont("VJ_PARR_Font")
             panel:CheckBox("Terrorists Are Allied With Nobody?", "VJ_PARR_Hostile_Terrorists").Label:SetFont("VJ_PARR_Font")
@@ -515,6 +516,9 @@ if CLIENT then
             panel:ControlHelp("Note: Will only apply to valid biped models."):SetFont("VJ_PARR_Font")
             //panel:CheckBox("Weapons Drop On Death For Static Corpses?", "VJ_PARR_DropWeapon").Label:SetFont("VJ_PARR_Font")
             panel:CheckBox("Brain Tree Spawns Par2 Zombies?", "VJ_PARR_Brain_Par2").Label:SetFont("VJ_PARR_Font")
+            panel:NumSlider("Infection Chance", "VJ_PARR_Zombie_InfectionChance", 1, 100, 0).Label:SetFont("VJ_PARR_Font")
+            panel:ControlHelp("Chance to be infected upon killed by zombie."):SetFont("VJ_PARR_Font")
+            panel:ControlHelp("Ex: 1 = 100%, 100 = 1%."):SetFont("VJ_PARR_Font")
             panel:NumSlider("Brain Tree Distance", "VJ_PARR_Brain_MaxDistance", 500, 100000, 0).Label:SetFont("VJ_PARR_Font")
             panel:ControlHelp("Max distance the Brain Tree can send out signals."):SetFont("VJ_PARR_Font")
         end)

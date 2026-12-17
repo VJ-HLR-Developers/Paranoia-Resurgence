@@ -303,15 +303,17 @@ function ENT:OnThinkActive()
     else
         if IsValid(self.Zombie_DoorEnt) then
             local curTime = CurTime()
+            local curAct = self:GetSequenceActivity(self:GetIdealSequence())
             local door = self.Zombie_DoorEnt
             local dist = VJ.GetNearestDistance(self, door)
             if IsValid(door) and self.Zombie_AttackingDoor and (self.AttackAnimTime > curTime /*or !door:Visible(self)*/ or dist > 35) then self.Zombie_AttackingDoor = false self.Zombie_DoorEnt = NULL self:SetState() return end
-            if IsValid(door) and self.Zombie_NextDoorAttackAnimT < curTime and self:GetSequenceActivity(self:GetIdealSequence()) != ACT_MELEE_ATTACK1 then
+            if IsValid(door) and self.Zombie_NextDoorAttackAnimT < curTime and curAct != ACT_MELEE_ATTACK1 and curAct != ACT_OPEN_DOOR then
+                local anim = (VJ.AnimExists(self, ACT_OPEN_DOOR) and ACT_OPEN_DOOR) or ACT_MELEE_ATTACK1
                 self:SetTurnTarget(door, 1)
                 self:PlaySoundSystem("BeforeMeleeAttack")
-                self:PlayAnim(ACT_MELEE_ATTACK1, true, false)
+                self:PlayAnim(anim, true, false)
                 self:SetState(VJ_STATE_ONLY_ANIMATION)
-                self.Zombie_NextDoorAttackAnimT = curTime + VJ.AnimDuration(self, ACT_MELEE_ATTACK1)
+                self.Zombie_NextDoorAttackAnimT = curTime + VJ.AnimDuration(self, anim)
             end
         end
     end
@@ -364,7 +366,7 @@ function ENT:OnKilledEnemy(ent, inflictor, wasLast)
     if GetConVar("VJ_PARR_Zombie_Infection"):GetInt() == 0 then return end
     if ent.LNR_InfectedVictim or ent.GOTDR_InfectedVictim or ent.NMRIHR_InfectedVictim or ent.CNCR_InfectedVictim or ent.ZPS_InfectedVictim or ent.OSZ_InfectedVictim then return end
     if ent.VJ_ID_Undead or ent.IsVJBaseSNPC_Creature or (ent.IsVJBaseSNPC_Human and ent.BloodColor != VJ.BLOOD_COLOR_RED) or (self.IsVJBaseSNPC_Human and self.WeaponAttackState != VJ.WEP_ATTACK_STATE_NONE) or (self.AttackType != VJ.ATTACK_TYPE_MELEE and self.AttackType != VJ.ATTACK_TYPE_LEAP) or (self.AttackType == VJ.ATTACK_TYPE_RANGE and self.Zombie_Type == 5) then return end
-    if math_random(1, 2) == 1 and (ent:LookupBone("Bip01 Pelvis") or ent:LookupBone("Bip02 Pelvis") or ent:LookupBone("bip01_pelvis") or ent:LookupBone("unnamed002") or ent:LookupBone("ValveBiped.Bip01_Pelvis")) then
+    if math_random(1, GetConVar("VJ_PARR_Zombie_InfectionChance"):GetInt()) == 1 and (ent:LookupBone("Bip01 Pelvis") or ent:LookupBone("Bip02 Pelvis") or ent:LookupBone("bip01_pelvis") or ent:LookupBone("unnamed002") or ent:LookupBone("ValveBiped.Bip01_Pelvis")) then
         local findPos = ent:GetPos()
         local findMDL = ent:GetModel()
         timer.Simple(0, function()
