@@ -27,8 +27,8 @@ ENT.RadiusDamage = 100
 ENT.RadiusDamageUseRealisticRadius = true
 ENT.RadiusDamageType = DMG_BLAST
 ENT.RadiusDamageForce = 90
-ENT.CollisionDecal = "VJ_PARR2_Scorch"
-ENT.SoundTbl_OnRemove = "VJ.PARR2_Explosion.Single"
+ENT.CollisionDecal = "VJ_ParR2_Scorch"
+ENT.SoundTbl_OnRemove = "VJ.ParR2_Explosion.Single"
 ENT.OnRemoveSoundLevel = 100
 
 local math_random = math.random

@@ -8,7 +8,7 @@ include("shared.lua")
 -----------------------------------------------*/
 ENT.Model = "models/vj_parr/par2/char_pirogov.mdl"
 ENT.BloodParticle = "vj_parr2_blood_red"
-ENT.BloodDecal = "VJ_PARR2_Blood_Red"
+ENT.BloodDecal = "VJ_ParR2_Blood_Red"
 ENT.MainSoundPitch = 100
 
 function ENT:Civilian_Voice()

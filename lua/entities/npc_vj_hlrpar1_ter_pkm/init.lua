@@ -11,7 +11,7 @@ ENT.VJ_NPC_Class = {"CLASS_UNITED_STATES"}
 ENT.AlliedWithPlayerAllies = false
 
 function ENT:PreInit()
-    if GetConVar("VJ_PARR_Hostile_Terrorists"):GetInt() == 1 then
+    if GetConVar("VJ_ParR_Hostile_Terrorists"):GetInt() == 1 then
         self.VJ_NPC_Class = {"CLASS_TERRORIST"}
     end
 end

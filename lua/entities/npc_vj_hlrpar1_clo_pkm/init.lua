@@ -11,7 +11,7 @@ ENT.VJ_NPC_Class = {"CLASS_CLONE"}
 ENT.AlliedWithPlayerAllies = false
 
 function ENT:PreInit()
-    if GetConVar("VJ_PARR_Friendly_Clones"):GetInt() == 1 then
+    if GetConVar("VJ_ParR_Friendly_Clones"):GetInt() == 1 then
         self.VJ_NPC_Class = {"CLASS_PLAYER_ALLY", "CLASS_RUSSIAN_FRIENDLY"}
         self.AlliedWithPlayerAllies = true
     end

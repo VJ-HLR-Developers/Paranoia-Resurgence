@@ -18,7 +18,7 @@ ENT.ControllerParams = {
 
 ENT.BloodColor = VJ.BLOOD_COLOR_RED
 ENT.BloodParticle = "vj_parr1_blood_red"
-ENT.BloodDecal = "VJ_PARR1_Blood_Red"
+ENT.BloodDecal = "VJ_ParR1_Blood_Red"
 ENT.HasBloodPool = false
 ENT.VJ_NPC_Class = {"CLASS_ZOMBIE"}
 
@@ -167,7 +167,7 @@ function ENT:OnThinkActive()
     if IsValid(ene) and !self.Dead and curTime > self.Brain_NextZombieSpawnT and ((!controlled) or (controlled and ply:KeyDown(IN_JUMP))) then
         for i = 1, 4 do
             if self.Brain_ZombieCount < self.Brain_ZombieLimit then
-                local zombie = ents.Create((GetConVar("VJ_PARR_Brain_Par2"):GetInt() == 1 and math_random(2) == 1 and VJ.PICK(zombieList2)) or VJ.PICK(zombieList))
+                local zombie = ents.Create((GetConVar("VJ_ParR_Brain_Par2"):GetInt() == 1 and math_random(2) == 1 and VJ.PICK(zombieList2)) or VJ.PICK(zombieList))
                 local opSide = ((i % 2 == 0) and -150) or 150
                 zombie:SetPos(self:GetPos() + self:GetForward() * (i <= 2 and -150 or (i <= 4 and 150 or 0)) + self:GetRight() * opSide + self:GetUp() * 10)
                 zombie:SetAngles(self:GetAngles())
@@ -201,21 +201,21 @@ function ENT:OnThinkActive()
     -- Buff nearby zombies & control clones within valid distance
     if curTime > self.Brain_NextSignalT and ((!controlled and math_random(1, 10) == 1) or (controlled and ply:KeyDown(IN_RELOAD))) then
         for _, v in pairs(ents.FindByClass("npc_vj_*")) do
-            if IsValid(v) /*and v:Visible(self)*/ and VJ.GetNearestDistance(self, v) <= GetConVar("VJ_PARR_Brain_MaxDistance"):GetInt() and !v.Dead and !ignoreNPCs[v:GetClass()] and !v.IsVJBaseBullseye then
-                if (v.VJ_PARR_Zombie and !v.Zombie_Buffed) or (v.VJ_PARR_Clone and !v.Clone_Controlled) then
+            if IsValid(v) /*and v:Visible(self)*/ and VJ.GetNearestDistance(self, v) <= GetConVar("VJ_ParR_Brain_MaxDistance"):GetInt() and !v.Dead and !ignoreNPCs[v:GetClass()] and !v.IsVJBaseBullseye then
+                if (v.VJ_ParR_Zombie and !v.Zombie_Buffed) or (v.VJ_ParR_Clone and !v.Clone_Controlled) then
                     self.Brain_Signaling = true
-                    if v.VJ_PARR_Zombie and !v.Zombie_Buffed then
+                    if v.VJ_ParR_Zombie and !v.Zombie_Buffed then
                         v.Zombie_Buffed = true
                         if v:GetState() == VJ_STATE_NONE then v:PlayAnim(ACT_SMALL_FLINCH, true, false) end
                         v:SetPlaybackRate(1.5)
                         v:SetState(VJ_STATE_ONLY_ANIMATION_NOATTACK)
                         timer.Simple(VJ.AnimDuration(v, ACT_SMALL_FLINCH), function() if IsValid(v) then v:SetState() end end)
                     end
-                    if v.VJ_PARR_Clone and !v.Clone_Controlled then
+                    if v.VJ_ParR_Clone and !v.Clone_Controlled then
                         v.Clone_Controlled = true
                         v.VJ_NPC_Class = {"CLASS_ZOMBIE"}
                         v.AlliedWithPlayerAllies = false
-                        if v:GetState() == VJ_STATE_NONE then v:PlayAnim((v.VJ_PARR2_NPC and ACT_SMALL_FLINCH) or ACT_STUNNED, true, false) end
+                        if v:GetState() == VJ_STATE_NONE then v:PlayAnim((v.VJ_ParR2_NPC and ACT_SMALL_FLINCH) or ACT_STUNNED, true, false) end
                         v:SetState(VJ_STATE_ONLY_ANIMATION_NOATTACK)
                         timer.Simple(VJ.AnimDuration(v, ACT_STUNNED), function() if IsValid(v) then v:SetState() end end)
                     end
@@ -242,9 +242,9 @@ end
 function ENT:OnBleed(dmginfo, hitgroup)
     -- Spawn a unique decal from headshots, based on source code
     if hitgroup == HITGROUP_HEAD then
-        self.BloodDecal = "VJ_PARR1_Brains"
+        self.BloodDecal = "VJ_ParR1_Brains"
     else
-        self.BloodDecal = (self.VJ_PARR2_NPC and "VJ_PARR2_Blood_Red") or "VJ_PARR1_Blood_Red"
+        self.BloodDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red"
     end
 end
 
@@ -279,17 +279,17 @@ function ENT:OnDeath(dmginfo, hitgroup, status)
                     v.Clone_Controlled = false
                     v.VJ_NPC_Class = {"CLASS_CLONE"}
                     v.AlliedWithPlayerAllies = false
-                    if GetConVar("VJ_PARR_Friendly_Clones"):GetInt() == 1 then
+                    if GetConVar("VJ_ParR_Friendly_Clones"):GetInt() == 1 then
                         v.VJ_NPC_Class = {"CLASS_PLAYER_ALLY", "CLASS_RUSSIAN_FRIENDLY"}
                         v.AlliedWithPlayerAllies = true
                     end
-                    if GetConVar("VJ_PARR_Hostile_Russians"):GetInt() == 1 and GetConVar("VJ_PARR_Friendly_Clones"):GetInt() == 1 then
+                    if GetConVar("VJ_ParR_Hostile_Russians"):GetInt() == 1 and GetConVar("VJ_ParR_Friendly_Clones"):GetInt() == 1 then
                         v.VJ_NPC_Class = {"CLASS_RUSSIAN"}
                         v.AlliedWithPlayerAllies = false
                     end
-                    v:PlayAnim((v.VJ_PARR2_NPC and ACT_SMALL_FLINCH) or ACT_STUNNED, true, false)
+                    v:PlayAnim((v.VJ_ParR2_NPC and ACT_SMALL_FLINCH) or ACT_STUNNED, true, false)
                     v:SetState(VJ_STATE_ONLY_ANIMATION_NOATTACK)
-                    timer.Simple(VJ.AnimDuration(v, (v.VJ_PARR2_NPC and ACT_SMALL_FLINCH) or ACT_STUNNED), function() if IsValid(v) then v:SetState() end end)
+                    timer.Simple(VJ.AnimDuration(v, (v.VJ_ParR2_NPC and ACT_SMALL_FLINCH) or ACT_STUNNED), function() if IsValid(v) then v:SetState() end end)
                 end
             end
         end
@@ -335,17 +335,17 @@ function ENT:CustomOnRemove()
                 v.Clone_Controlled = false
                 v.VJ_NPC_Class = {"CLASS_CLONE"}
                 v.AlliedWithPlayerAllies = false
-                if GetConVar("VJ_PARR_Friendly_Clones"):GetInt() == 1 then
+                if GetConVar("VJ_ParR_Friendly_Clones"):GetInt() == 1 then
                     v.VJ_NPC_Class = {"CLASS_PLAYER_ALLY", "CLASS_RUSSIAN_FRIENDLY"}
                     v.AlliedWithPlayerAllies = true
                 end
-                if GetConVar("VJ_PARR_Hostile_Russians"):GetInt() == 1 and GetConVar("VJ_PARR_Friendly_Clones"):GetInt() == 1 then
+                if GetConVar("VJ_ParR_Hostile_Russians"):GetInt() == 1 and GetConVar("VJ_ParR_Friendly_Clones"):GetInt() == 1 then
                     v.VJ_NPC_Class = {"CLASS_RUSSIAN"}
                     v.AlliedWithPlayerAllies = false
                 end
-                v:PlayAnim((v.VJ_PARR2_NPC and ACT_SMALL_FLINCH) or ACT_STUNNED, true, false)
+                v:PlayAnim((v.VJ_ParR2_NPC and ACT_SMALL_FLINCH) or ACT_STUNNED, true, false)
                 v:SetState(VJ_STATE_ONLY_ANIMATION_NOATTACK)
-                timer.Simple(VJ.AnimDuration(v, (v.VJ_PARR2_NPC and ACT_SMALL_FLINCH) or ACT_STUNNED), function() if IsValid(v) then v:SetState() end end)
+                timer.Simple(VJ.AnimDuration(v, (v.VJ_ParR2_NPC and ACT_SMALL_FLINCH) or ACT_STUNNED), function() if IsValid(v) then v:SetState() end end)
             end
         end
     end

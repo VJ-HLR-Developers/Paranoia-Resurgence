@@ -6,4 +6,4 @@ ENT.Contact = "http://steamcommunity.com/groups/vrejgaming"
 ENT.Category = "Paranoia Resurgence"
 
 ENT.VJ_ID_Undead = true
-ENT.VJ_PARR1_NPC = true
+ENT.VJ_ParR1_NPC = true

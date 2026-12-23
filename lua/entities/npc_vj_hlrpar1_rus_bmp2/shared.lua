@@ -6,4 +6,4 @@ ENT.Contact = "http://steamcommunity.com/groups/vrejgaming"
 ENT.Information = "IFVs of the Russian military."
 ENT.Category = "Paranoia Resurgence"
 
-ENT.VJ_PARR1_NPC = true
+ENT.VJ_ParR1_NPC = true

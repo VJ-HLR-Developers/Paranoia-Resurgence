@@ -20,7 +20,7 @@ ENT.BecomeEnemyToPlayer = 2
 ENT.HasOnPlayerSight = true
 
 ENT.SoundTbl_Breath = "vj_parr/par1/tanks/tankidle1.wav"
-ENT.SoundTbl_Death = "VJ.PARR1_Explosion.Single"
+ENT.SoundTbl_Death = "VJ.ParR1_Explosion.Single"
 
 ENT.MainSoundPitch = VJ.SET(95, 105)
 
@@ -33,7 +33,7 @@ ENT.Tank_GunnerENT = "npc_vj_hlrpar1_rus_bmd3_gun"
 ENT.Tank_CollisionBoundSize = 70
 ENT.Tank_CollisionBoundUp = 75
 ENT.Tank_DeathDriverCorpse = {"models/vj_parr/par1/soldier.mdl", "models/vj_parr/par1/early/v1/soldier.mdl", "models/vj_parr/par1/early/v2/soldier.mdl"}
-ENT.Tank_DeathDecal = "VJ_PARR1_Scorch"
+ENT.Tank_DeathDecal = "VJ_ParR1_Scorch"
 
 -- Custom
 ENT.BMD_HasSpawnedSoldiers = false
@@ -196,7 +196,7 @@ function ENT:Tank_OnThinkActive()
                 Dir = (ene:GetPos() + ene:OBBCenter() - att.Pos):Angle():Forward(),
                 Spread = bulletSpread,
                 Tracer = 1,
-                TracerName = "VJ_PARR_Tracer",
+                TracerName = "VJ_ParR_Tracer",
                 Force = 3,
                 Damage = self:ScaleByDifficulty(12),
                 AmmoType = "SMG",
@@ -204,7 +204,7 @@ function ENT:Tank_OnThinkActive()
                     self:DoImpactEffect(tr, damageType)
                 end
             })
-            VJ.EmitSound(self, "VJ.PARR1_MG.Single")
+            VJ.EmitSound(self, "VJ.ParR1_MG.Single")
             self:FireFX()
             self.BMD_NextMGT = curTime + 0.06
         end
@@ -245,7 +245,7 @@ function ENT:FireFX()
 end
 
 function ENT:DoImpactEffect(tr, damageType)
-    return VJ.PARR1_Effect_Impact(tr)
+    return VJ.ParR1_Effect_Impact(tr)
 end
 
 function ENT:Tank_UpdateMoveParticles()
@@ -366,7 +366,7 @@ function ENT:OnDamaged(dmginfo, hitgroup, status)
         rico:SetOrigin(dmginfo:GetDamagePosition())
         rico:SetScale(5) -- Size
         rico:SetMagnitude(math_random(1, 2)) -- Effect type | 1 = Animated | 2 = Basic
-        util.Effect("VJ_PARR_Rico", rico)
+        util.Effect("VJ_ParR_Rico", rico)
     end
     self.BaseClass.OnDamaged(self, dmginfo, hitgroup, status)
 end

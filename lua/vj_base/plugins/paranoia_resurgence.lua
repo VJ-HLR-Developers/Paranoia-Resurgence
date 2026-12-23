@@ -12,7 +12,7 @@ VJ.HLR_NPC_Crow_Leader = NULL
 
 -- Paranoia --
 local spawnCategory = "HL Resurgence: Paranoia"
-VJ.AddCategoryInfo(spawnCategory, {Icon = "vj_parr/icons/paranoia.png"})
+VJ.AddCategoryInfo(spawnCategory, {Icon = "vj_parr/icons/par.png"})
 local subCategory = "Russians"
 -- Civilians
 VJ.AddNPC("Medic", "npc_vj_hlrpar1_medic", spawnCategory, {SubCategory = subCategory})
@@ -106,8 +106,8 @@ VJ.AddNPC("Random Zombie Spawner", "sent_vj_hlrpar1_zsp", spawnCategory)
 VJ.AddNPC("Random Zombie Spawner (Single)", "sent_vj_hlrpar1_zsin", spawnCategory)
 
 -- Paranoia 2: Savior --
-spawnCategory = "HL Resurgence: Paranoia 2 Savior"
-VJ.AddCategoryInfo(spawnCategory, {Icon = "vj_parr/icons/paranoia2.png"})
+spawnCategory = "HL Resurgence: Paranoia 2: Savior"
+VJ.AddCategoryInfo(spawnCategory, {Icon = "vj_parr/icons/par2.png"})
 subCategory = "Russians"
 -- Civilians
 VJ.AddNPC("Paulina Korolev", "npc_vj_hlrpar2_paulina", spawnCategory, {SubCategory = subCategory})
@@ -155,14 +155,14 @@ VJ.AddNPC("Random Zombie Spawner", "sent_vj_hlrpar2_zsp", spawnCategory)
 VJ.AddNPC("Random Zombie Spawner (Single)", "sent_vj_hlrpar2_zsin", spawnCategory)
 
 -- Decals
-game.AddDecal("VJ_PARR1_Blood_Red", {"vj_parr/decals/parr1_blood01", "vj_parr/decals/parr1_blood02", "vj_parr/decals/parr1_blood03", "vj_parr/decals/parr1_blood04", "vj_parr/decals/parr1_blood05", "vj_parr/decals/parr1_blood06", "vj_parr/decals/parr1_blood07"})
-game.AddDecal("VJ_PARR1_Blood_Red_Large", {"vj_parr/decals/parr1_bloodbigsplat", "vj_parr/decals/parr1_bloodbigsplat2"})
-game.AddDecal("VJ_PARR1_Brains", "vj_parr/decals/parr1_brains")
-game.AddDecal("VJ_PARR1_Impact", "vj_parr/decals/parr1_shot")
-game.AddDecal("VJ_PARR1_Scorch", {"vj_parr/decals/parr1_scorch1", "vj_parr/decals/parr1_scorch2", "vj_parr/decals/parr1_scorch3"})
-game.AddDecal("VJ_PARR2_Blood_Red", {"vj_parr/decals/parr2_blood1", "vj_parr/decals/parr2_blood2", "vj_parr/decals/parr2_blood3", "vj_parr/decals/parr2_blood4", "vj_parr/decals/parr2_blood5", "vj_parr/decals/parr2_blood6", "vj_parr/decals/parr2_blood7"})
-game.AddDecal("VJ_PARR2_Impact", {"vj_parr/decals/parr2_shot1", "vj_parr/decals/parr2_shot2", "vj_parr/decals/parr2_shot3"})
-game.AddDecal("VJ_PARR2_Scorch", {"vj_parr/decals/parr2_scorch1", "vj_parr/decals/parr2_scorch2", "vj_parr/decals/parr2_scorch3"})
+game.AddDecal("VJ_ParR1_Blood_Red", {"vj_parr/decals/parr1_blood01", "vj_parr/decals/parr1_blood02", "vj_parr/decals/parr1_blood03", "vj_parr/decals/parr1_blood04", "vj_parr/decals/parr1_blood05", "vj_parr/decals/parr1_blood06", "vj_parr/decals/parr1_blood07"})
+game.AddDecal("VJ_ParR1_Blood_Red_Large", {"vj_parr/decals/parr1_bloodbigsplat", "vj_parr/decals/parr1_bloodbigsplat2"})
+game.AddDecal("VJ_ParR1_Brains", "vj_parr/decals/parr1_brains")
+game.AddDecal("VJ_ParR1_Impact", "vj_parr/decals/parr1_shot")
+game.AddDecal("VJ_ParR1_Scorch", {"vj_parr/decals/parr1_scorch1", "vj_parr/decals/parr1_scorch2", "vj_parr/decals/parr1_scorch3"})
+game.AddDecal("VJ_ParR2_Blood_Red", {"vj_parr/decals/parr2_blood1", "vj_parr/decals/parr2_blood2", "vj_parr/decals/parr2_blood3", "vj_parr/decals/parr2_blood4", "vj_parr/decals/parr2_blood5", "vj_parr/decals/parr2_blood6", "vj_parr/decals/parr2_blood7"})
+game.AddDecal("VJ_ParR2_Impact", {"vj_parr/decals/parr2_shot1", "vj_parr/decals/parr2_shot2", "vj_parr/decals/parr2_shot3"})
+game.AddDecal("VJ_ParR2_Scorch", {"vj_parr/decals/parr2_scorch1", "vj_parr/decals/parr2_scorch2", "vj_parr/decals/parr2_scorch3"})
 
 -- Particles
 VJ.AddParticle("particles/vj_parr_blood.pcf", {
@@ -174,14 +174,14 @@ VJ.AddParticle("particles/vj_parr_blood.pcf", {
 })
 
 -- Add to paint tool
-list.Add("PaintMaterials", "VJ_PARR1_Blood_Red")
-list.Add("PaintMaterials", "VJ_PARR1_Blood_Red_Large")
-list.Add("PaintMaterials", "VJ_PARR1_Brains")
-list.Add("PaintMaterials", "VJ_PARR1_Impact")
-list.Add("PaintMaterials", "VJ_PARR1_Scorch")
-list.Add("PaintMaterials", "VJ_PARR2_Blood_Red")
-list.Add("PaintMaterials", "VJ_PARR2_Impact")
-list.Add("PaintMaterials", "VJ_PARR2_Scorch")
+list.Add("PaintMaterials", "VJ_ParR1_Blood_Red")
+list.Add("PaintMaterials", "VJ_ParR1_Blood_Red_Large")
+list.Add("PaintMaterials", "VJ_ParR1_Brains")
+list.Add("PaintMaterials", "VJ_ParR1_Impact")
+list.Add("PaintMaterials", "VJ_ParR1_Scorch")
+list.Add("PaintMaterials", "VJ_ParR2_Blood_Red")
+list.Add("PaintMaterials", "VJ_ParR2_Impact")
+list.Add("PaintMaterials", "VJ_ParR2_Scorch")
 
 -- Precache
 util.PrecacheModel("models/vj_parr/par1/gibs/hgib1.mdl")
@@ -206,7 +206,7 @@ local PITCH_RANDOM = {90, 110}
 
 -- Paranoia
 sound.Add({
-    name = "VJ.PARR1_AK74.Single",
+    name = "VJ.ParR1_AK74.Single",
     channel = CHAN_WEAPON,
     volume = 1.0,
     level = SNDLVL_GUNFIRE,
@@ -217,7 +217,7 @@ sound.Add({
     }
 })
 sound.Add({
-    name = "VJ.PARR1_AKS.Single",
+    name = "VJ.ParR1_AKS.Single",
     channel = CHAN_WEAPON,
     volume = 1.0,
     level = SNDLVL_GUNFIRE,
@@ -229,7 +229,7 @@ sound.Add({
     }
 })
 sound.Add({
-    name = "VJ.PARR1_AKS_Sup.Single",
+    name = "VJ.ParR1_AKS_Sup.Single",
     channel = CHAN_WEAPON,
     volume = 1.0,
     level = SNDLVL_GUNFIRE,
@@ -241,7 +241,7 @@ sound.Add({
     }
 })
 sound.Add({
-    name = "VJ.PARR1_AKS_Savior.Single",
+    name = "VJ.ParR1_AKS_Savior.Single",
     channel = CHAN_WEAPON,
     volume = 1.0,
     level = SNDLVL_GUNFIRE,
@@ -253,7 +253,7 @@ sound.Add({
     }
 })
 sound.Add({
-    name = "VJ.PARR1_APS.Single",
+    name = "VJ.ParR1_APS.Single",
     channel = CHAN_WEAPON,
     volume = 1.0,
     level = SNDLVL_GUNFIRE,
@@ -262,7 +262,7 @@ sound.Add({
         "^vj_parr/par1/weapons/aps/aps_fire.wav"
 })
 sound.Add({
-    name = "VJ.PARR1_Glock17.Single",
+    name = "VJ.ParR1_Glock17.Single",
     channel = CHAN_WEAPON,
     volume = 1.0,
     level = SNDLVL_GUNFIRE,
@@ -271,7 +271,7 @@ sound.Add({
         "^vj_parr/par1/weapons/glock/glock_fire.wav"
 })
 sound.Add({
-    name = "VJ.PARR1_Groza.Single",
+    name = "VJ.ParR1_Groza.Single",
     channel = CHAN_WEAPON,
     volume = 1.0,
     level = SNDLVL_GUNFIRE,
@@ -283,7 +283,7 @@ sound.Add({
     }
 })
 sound.Add({
-    name = "VJ.PARR1_MP5.Single",
+    name = "VJ.ParR1_MP5.Single",
     channel = CHAN_WEAPON,
     volume = 1.0,
     level = SNDLVL_GUNFIRE,
@@ -294,7 +294,7 @@ sound.Add({
     }
 })
 sound.Add({
-    name = "VJ.PARR1_PKM.Single",
+    name = "VJ.ParR1_PKM.Single",
     channel = CHAN_WEAPON,
     volume = 1.0,
     level = SNDLVL_GUNFIRE,
@@ -306,7 +306,7 @@ sound.Add({
     }
 })
 sound.Add({
-    name = "VJ.PARR1_SPAS12.Single",
+    name = "VJ.ParR1_SPAS12.Single",
     channel = CHAN_WEAPON,
     volume = 1.0,
     level = SNDLVL_GUNFIRE,
@@ -317,7 +317,7 @@ sound.Add({
     }
 })
 sound.Add({
-    name = "VJ.PARR1_VAL.Single",
+    name = "VJ.ParR1_VAL.Single",
     channel = CHAN_WEAPON,
     volume = 1.0,
     level = SNDLVL_GUNFIRE,
@@ -329,7 +329,7 @@ sound.Add({
     }
 })
 sound.Add({
-    name = "VJ.PARR1_Turret.Single",
+    name = "VJ.ParR1_Turret.Single",
     channel = CHAN_WEAPON,
     volume = 1.0,
     level = SNDLVL_GUNFIRE,
@@ -338,7 +338,7 @@ sound.Add({
         "^vj_parr/par1/turret/tu_fire1.wav"
 })
 sound.Add({
-    name = "VJ.PARR1_MG.Single",
+    name = "VJ.ParR1_MG.Single",
     channel = CHAN_WEAPON,
     volume = 1.0,
     level = SNDLVL_GUNFIRE,
@@ -347,7 +347,7 @@ sound.Add({
         "^vj_parr/par1/weapons/machinegun_fire.wav"
 })
 sound.Add({
-    name = "VJ.PARR1_Cannon.Single",
+    name = "VJ.ParR1_Cannon.Single",
     channel = CHAN_STATIC,
     volume = 1.0,
     level = SNDLVL_GUNFIRE,
@@ -356,7 +356,7 @@ sound.Add({
         "^vj_parr/par1/tanks/biggun2.wav"
 })
 sound.Add({
-    name = "VJ.PARR1_Explosion.Single",
+    name = "VJ.ParR1_Explosion.Single",
     channel = CHAN_STATIC,
     volume = 1.0,
     level = SNDLVL_GUNFIRE,
@@ -370,7 +370,7 @@ sound.Add({
 
 -- Paranoia 2: Savior
 sound.Add({
-    name = "VJ.PARR2_AKS.Single",
+    name = "VJ.ParR2_AKS.Single",
     channel = CHAN_WEAPON,
     volume = 1.0,
     level = SNDLVL_GUNFIRE,
@@ -379,7 +379,7 @@ sound.Add({
         "^vj_parr/par2/weapons/aks/aks_fire1.wav"
 })
 sound.Add({
-    name = "VJ.PARR2_AK74.Single",
+    name = "VJ.ParR2_AK74.Single",
     channel = CHAN_WEAPON,
     volume = 1.0,
     level = SNDLVL_GUNFIRE,
@@ -390,7 +390,7 @@ sound.Add({
     }
 })
 sound.Add({
-    name = "VJ.PARR2_Groza.Single",
+    name = "VJ.ParR2_Groza.Single",
     channel = CHAN_WEAPON,
     volume = 1.0,
     level = SNDLVL_GUNFIRE,
@@ -399,7 +399,7 @@ sound.Add({
         "^vj_parr/par2/weapons/groza/groza-inside.wav"
 })
 sound.Add({
-    name = "VJ.PARR2_KS23.Single",
+    name = "VJ.ParR2_KS23.Single",
     channel = CHAN_WEAPON,
     volume = 1.0,
     level = SNDLVL_GUNFIRE,
@@ -408,7 +408,7 @@ sound.Add({
         "^vj_parr/par2/weapons/ks23/ks-23-outside.wav"
 })
 sound.Add({
-    name = "VJ.PARR2_PKM.Single",
+    name = "VJ.ParR2_PKM.Single",
     channel = CHAN_WEAPON,
     volume = 1.0,
     level = SNDLVL_GUNFIRE,
@@ -417,7 +417,7 @@ sound.Add({
         "^vj_parr/par2/weapons/pkm/pkm_outside.wav"
 })
 sound.Add({
-    name = "VJ.PARR2_VAL.Single",
+    name = "VJ.ParR2_VAL.Single",
     channel = CHAN_WEAPON,
     volume = 1.0,
     level = SNDLVL_GUNFIRE,
@@ -426,7 +426,7 @@ sound.Add({
         "^vj_parr/par2/weapons/val/vss_fire1.wav"
 })
 sound.Add({
-    name = "VJ.PARR2_Explosion.Single",
+    name = "VJ.ParR2_Explosion.Single",
     channel = CHAN_STATIC,
     volume = 1.0,
     level = SNDLVL_GUNFIRE,
@@ -445,7 +445,7 @@ local excludedMats = {
     [MAT_FLESH] = true
 }
 --
-function VJ.PARR1_Effect_Impact(tr)
+function VJ.ParR1_Effect_Impact(tr)
     if excludedMats[tr.MatType] then return end
     local effectData = EffectData()
     effectData:SetEntity(tr.Entity)
@@ -456,11 +456,11 @@ function VJ.PARR1_Effect_Impact(tr)
     effectData:SetSurfaceProp(tr.SurfaceProps)
     effectData:SetFlags(1)
     util.Effect("Impact_GMOD", effectData)
-    util.Decal("VJ_PARR1_Impact", tr.HitPos + tr.HitNormal, tr.HitPos - tr.HitNormal)
+    util.Decal("VJ_ParR1_Impact", tr.HitPos + tr.HitNormal, tr.HitPos - tr.HitNormal)
     return true
 end
 
-function VJ.PARR2_Effect_Impact(tr)
+function VJ.ParR2_Effect_Impact(tr)
     if excludedMats[tr.MatType] then return end
     local effectData = EffectData()
     effectData:SetEntity(tr.Entity)
@@ -471,26 +471,26 @@ function VJ.PARR2_Effect_Impact(tr)
     effectData:SetSurfaceProp(tr.SurfaceProps)
     effectData:SetFlags(1)
     util.Effect("Impact_GMOD", effectData)
-    util.Decal("VJ_PARR2_Impact", tr.HitPos + tr.HitNormal, tr.HitPos - tr.HitNormal)
+    util.Decal("VJ_ParR2_Impact", tr.HitPos + tr.HitNormal, tr.HitPos - tr.HitNormal)
     return true
 end
 
 local bit_bor = bit.bor
 
 -- ConVars
-VJ.AddConVar("VJ_PARR_Hostile_Russians", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_PARR_Hostile_Terrorists", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_PARR_Friendly_Clones", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_PARR_Zombie_BreakDoors", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_PARR_Zombie_Infection", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-//VJ.AddConVar("VJ_PARR_DropWeapon", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_PARR_Brain_Par2", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_PARR_Zombie_InfectionChance", 2, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_PARR_Brain_MaxDistance", 2000, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_ParR_Hostile_Russians", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_ParR_Hostile_Terrorists", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_ParR_Friendly_Clones", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_ParR_Zombie_BreakDoors", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_ParR_Zombie_Infection", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+//VJ.AddConVar("VJ_ParR_DropWeapon", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_ParR_Brain_Par2", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_ParR_Zombie_InfectionChance", 2, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_ParR_Brain_MaxDistance", 2000, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
 
 -- Configure Menu
 if CLIENT then
-    surface.CreateFont("VJ_PARR_Font", {
+    surface.CreateFont("VJ_ParR_Font", {
         font = "Stencil",
         size = 14,
         weight = 50,
@@ -499,39 +499,41 @@ if CLIENT then
     hook.Add("PopulateToolMenu", "VJ_ADDTOMENU_HLRPAR", function()
         spawnmenu.AddToolMenuOption("DrVrej", "SNPC Configures", "Paranoia Resurgence", "Paranoia Resurgence", "", "", function(panel)
             if !game.SinglePlayer() and !LocalPlayer():IsAdmin() then
-                panel:Help("#vjbase.menu.general.admin.not"):SetFont("VJ_PARR_Font")
-                panel:Help("#vjbase.menu.general.admin.only"):SetFont("VJ_PARR_Font")
+                panel:Help("#vjbase.menu.general.admin.not"):SetFont("VJ_ParR_Font")
+                panel:Help("#vjbase.menu.general.admin.only"):SetFont("VJ_ParR_Font")
                 return
             end
-            panel:Help("#vjbase.menu.general.admin.only"):SetFont("VJ_PARR_Font")
-            panel:Help("#vjbase.menu.general.npc.note.future"):SetFont("VJ_PARR_Font")
-            panel:AddControl("Button", {Text = "#vjbase.menu.general.reset.everything", Command = "VJ_PARR_Hostile_Russians 0\nVJ_PARR_Hostile_Terrorists 0\nVJ_PARR_Friendly_Clones 0\nVJ_PARR_Brain_Par2 0\nVJ_PARR_DropWeapon 1\nVJ_PARR_Brain_MaxDistance 2000\nVJ_PARR_Zombie_InfectionChance 2"}):SetFont("VJ_PARR_Font")
-            panel:Help("Server-Side Options:"):SetFont("VJ_PARR_Font")
-            panel:CheckBox("Russians Are Hostile?", "VJ_PARR_Hostile_Russians").Label:SetFont("VJ_PARR_Font")
-            panel:CheckBox("Terrorists Are Allied With Nobody?", "VJ_PARR_Hostile_Terrorists").Label:SetFont("VJ_PARR_Font")
-            panel:CheckBox("Clones Are Friendly?", "VJ_PARR_Friendly_Clones").Label:SetFont("VJ_PARR_Font")
-            panel:ControlHelp("Note: If Hostile Russians option is enabled, Clones will also be on the same faction."):SetFont("VJ_PARR_Font")
-            panel:CheckBox("Zombies Can Break Doors?", "VJ_PARR_Zombie_BreakDoors").Label:SetFont("VJ_PARR_Font")
-            panel:CheckBox("Zombies Infect Victims On Death?", "VJ_PARR_Zombie_Infection").Label:SetFont("VJ_PARR_Font")
-            panel:ControlHelp("Note: Will only apply to valid biped models."):SetFont("VJ_PARR_Font")
-            //panel:CheckBox("Weapons Drop On Death For Static Corpses?", "VJ_PARR_DropWeapon").Label:SetFont("VJ_PARR_Font")
-            panel:CheckBox("Brain Tree Spawns Par2 Zombies?", "VJ_PARR_Brain_Par2").Label:SetFont("VJ_PARR_Font")
-            panel:NumSlider("Infection Chance", "VJ_PARR_Zombie_InfectionChance", 1, 100, 0).Label:SetFont("VJ_PARR_Font")
-            panel:ControlHelp("Chance to be infected upon killed by zombie."):SetFont("VJ_PARR_Font")
-            panel:ControlHelp("Ex: 1 = 100%, 100 = 1%."):SetFont("VJ_PARR_Font")
-            panel:NumSlider("Brain Tree Distance", "VJ_PARR_Brain_MaxDistance", 500, 100000, 0).Label:SetFont("VJ_PARR_Font")
-            panel:ControlHelp("Max distance the Brain Tree can send out signals."):SetFont("VJ_PARR_Font")
+            panel:Help("#vjbase.menu.general.admin.only"):SetFont("VJ_ParR_Font")
+            panel:Help("#vjbase.menu.general.npc.note.future"):SetFont("VJ_ParR_Font")
+            panel:AddControl("Button", {Text = "#vjbase.menu.general.reset.everything", Command = "VJ_ParR_Hostile_Russians 0\nVJ_ParR_Hostile_Terrorists 0\nVJ_ParR_Friendly_Clones 0\nVJ_ParR_Brain_Par2 0\nVJ_ParR_DropWeapon 1\nVJ_ParR_Brain_MaxDistance 2000\nVJ_ParR_Zombie_InfectionChance 2"}):SetFont("VJ_ParR_Font")
+            panel:Help("Server-Side Options:"):SetFont("VJ_ParR_Font")
+            panel:CheckBox("Russians Are Hostile?", "VJ_ParR_Hostile_Russians").Label:SetFont("VJ_ParR_Font")
+            panel:CheckBox("Terrorists Are Allied With Nobody?", "VJ_ParR_Hostile_Terrorists").Label:SetFont("VJ_ParR_Font")
+            panel:CheckBox("Clones Are Friendly?", "VJ_ParR_Friendly_Clones").Label:SetFont("VJ_ParR_Font")
+            panel:ControlHelp("Note: If Hostile Russians option is enabled, Clones will also be on the same faction."):SetFont("VJ_ParR_Font")
+            panel:CheckBox("Zombies Can Break Doors?", "VJ_ParR_Zombie_BreakDoors").Label:SetFont("VJ_ParR_Font")
+            panel:CheckBox("Zombies Infect Victims On Death?", "VJ_ParR_Zombie_Infection").Label:SetFont("VJ_ParR_Font")
+            panel:ControlHelp("Note: Will only apply to valid biped models."):SetFont("VJ_ParR_Font")
+            //panel:CheckBox("Weapons Drop On Death For Static Corpses?", "VJ_ParR_DropWeapon").Label:SetFont("VJ_ParR_Font")
+            panel:CheckBox("Brain Tree Spawns Par2 Zombies?", "VJ_ParR_Brain_Par2").Label:SetFont("VJ_ParR_Font")
+            panel:NumSlider("Infection Chance", "VJ_ParR_Zombie_InfectionChance", 1, 100, 0).Label:SetFont("VJ_ParR_Font")
+            panel:ControlHelp("Chance to be infected upon killed by zombie."):SetFont("VJ_ParR_Font")
+            panel:ControlHelp("Ex: 1 = 100%, 100 = 1%."):SetFont("VJ_ParR_Font")
+            panel:NumSlider("Brain Tree Distance", "VJ_ParR_Brain_MaxDistance", 500, 100000, 0).Label:SetFont("VJ_ParR_Font")
+            panel:ControlHelp("Max distance the Brain Tree can send out signals."):SetFont("VJ_ParR_Font")
         end)
     end)
-    hook.Add("PopulateNPCs", "VJ_PARR_CategoryFont", function(pnlContent, tree, node)
+    /*hook.Add("PopulateNPCs", "VJ_ParR_CategoryFont", function(pnlContent, tree, node)
         timer.Simple(0, function()
-            if !IsValid(tree) then return end
-            for _, child in ipairs(tree:Root():GetChildNodes()) do
-                local childText = child:GetText()
-                if childText == "HL Resurgence: Paranoia" or childText == "HL Resurgence: Paranoia 2 Savior" then
-                    child.Label:SetFont("VJ_PARR_Font")
+            if IsValid(tree) then
+                for _, child in ipairs(tree:Root():GetChildNodes()) do
+                    local childText = child:GetText()
+                    if childText == "HL Resurgence: Paranoia" or childText == "HL Resurgence: Paranoia 2 Savior" then
+                        child.Label:SetFont("VJ_ParR_Font")
+                        child:SizeToContents()
+                    end
                 end
             end
         end)
-    end)
+    end)*/
 end

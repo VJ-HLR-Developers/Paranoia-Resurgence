@@ -16,7 +16,7 @@ ENT.ControllerParams = {
 
 ENT.BloodColor = VJ.BLOOD_COLOR_RED
 ENT.BloodParticle = "vj_parr1_blood_red"
-ENT.BloodDecal = "VJ_PARR1_Blood_Red"
+ENT.BloodDecal = "VJ_ParR1_Blood_Red"
 ENT.HasBloodPool = false
 ENT.VJ_NPC_Class = {"CLASS_PLAYER_ALLY", "CLASS_RUSSIAN_FRIENDLY"}
 ENT.AlliedWithPlayerAllies = true
@@ -144,7 +144,7 @@ function ENT:OnInput(key, activator, caller, data)
 end
 
 function ENT:PreInit()
-    if GetConVar("VJ_PARR_Hostile_Russians"):GetInt() == 1 and self.VJ_NPC_Class[1] == "CLASS_PLAYER_ALLY" and self.VJ_NPC_Class[2] == "CLASS_RUSSIAN_FRIENDLY" then
+    if GetConVar("VJ_ParR_Hostile_Russians"):GetInt() == 1 and self.VJ_NPC_Class[1] == "CLASS_PLAYER_ALLY" and self.VJ_NPC_Class[2] == "CLASS_RUSSIAN_FRIENDLY" then
         self.VJ_NPC_Class = {"CLASS_RUSSIAN"}
         self.AlliedWithPlayerAllies = false
     end
@@ -595,12 +595,12 @@ function ENT:TranslateActivity(act)
     local curTime = CurTime()
     local npcState = self:GetNPCState()
     if act == ACT_IDLE and self.PKM_Gunner then
-        return (self.VJ_PARR2_NPC and ((VJ.AnimExists(self, "hunkered") and ACT_TWITCH) or (VJ.AnimExists(self, "crouching_idle") and ACT_TWITCH) or ACT_CROUCHIDLE)) or ACT_IDLE_MANNEDGUN
+        return (self.VJ_ParR2_NPC and ((VJ.AnimExists(self, "hunkered") and ACT_TWITCH) or (VJ.AnimExists(self, "crouching_idle") and ACT_TWITCH) or ACT_CROUCHIDLE)) or ACT_IDLE_MANNEDGUN
     elseif act == ACT_IDLE and (npcState == NPC_STATE_ALERT or npcState == NPC_STATE_COMBAT) then
         return self.AnimationTranslations[ACT_IDLE_ANGRY] or ACT_IDLE_ANGRY
     elseif act == ACT_IDLE and self.IsGuard and npcState == NPC_STATE_IDLE and VJ.AnimExists(self, ACT_IDLE_RELAXED) then
         return ACT_IDLE_RELAXED
-    elseif act == ACT_IDLE and timer.Exists("VJ_PARR_CrouchStand" .. self:EntIndex()) and VJ.AnimExists(self, ACT_GET_DOWN_CROUCH) and VJ.AnimExists(self, ACT_GET_UP_STAND) then
+    elseif act == ACT_IDLE and timer.Exists("VJ_ParR_CrouchStand" .. self:EntIndex()) and VJ.AnimExists(self, ACT_GET_DOWN_CROUCH) and VJ.AnimExists(self, ACT_GET_UP_STAND) then
         return self:ResolveAnimation(self.AnimTbl_TakingCover)
     end
     return self.BaseClass.TranslateActivity(self, act)
@@ -900,7 +900,7 @@ function ENT:OnThinkActive()
     -- If we're blocked by an ally, say blocked lines
     local curTime = CurTime()
     if curTime > self.Soldier_NextBlockedT and self:GetCurGoalType() != 0 then
-        timer.Create("VJ_PARR_Blocked" .. self:EntIndex(), 1, 1, function()
+        timer.Create("VJ_ParR_Blocked" .. self:EntIndex(), 1, 1, function()
             if IsValid(self) then
                 local myCenterPos = self:GetPos() + self:OBBCenter()
                 local myForward = self:GetForward()
@@ -942,7 +942,7 @@ end
         local aimVec = self:GetForward()
         local dotForward = aimVec:Dot(ent:GetPos())
         if dotForward < -0.5 and entDist <= 150 then
-            timer.Create("VJ_PARR_Blocked" .. self:EntIndex(), 1, 1, function()
+            timer.Create("VJ_ParR_Blocked" .. self:EntIndex(), 1, 1, function()
                 if IsValid(self) and IsValid(ent) and !ent.IsGuard and self.FollowData.Target != ent and ((ent:IsNPC() and !ent:IsMoving()) or (ent:IsPlayer() and ent:GetVelocity():Length() <= 0) or (ent:IsNextBot() and ent.loco:GetVelocity():Length() <= 0)) then
                     self:PlaySoundSystem("YieldToPlayer", self.SoundTbl_YieldToPlayer)
                     //PrintMessage(HUD_PRINTCENTER, VJ.GetName(ent) .. ", you're in my way.")
@@ -1057,7 +1057,7 @@ function ENT:Unmount()
     self:SetOwner(NULL)
     self:SetParent(NULL)
     if !self.Dead then self:Soldier_Setup() end -- Call it again so gunner has a weapon
-    local pickAnim = (self.VJ_PARR2_NPC and VJ.AnimExists(self, ACT_SMALL_FLINCH) and ACT_SMALL_FLINCH) or (self.VJ_PARR2_NPC and VJ.AnimExists(self, ACT_COWER) and ACT_COWER) or ACT_GET_UP_STAND
+    local pickAnim = (self.VJ_ParR2_NPC and VJ.AnimExists(self, ACT_SMALL_FLINCH) and ACT_SMALL_FLINCH) or (self.VJ_ParR2_NPC and VJ.AnimExists(self, ACT_COWER) and ACT_COWER) or ACT_GET_UP_STAND
     self:PlayAnim(pickAnim, true, false)
     self:SetState(VJ_STATE_ONLY_ANIMATION_NOATTACK)
     timer.Simple(VJ.AnimDuration(self, pickAnim), function() if IsValid(self) then self:SetState() end end)
@@ -1068,9 +1068,9 @@ end
 function ENT:OnBleed(dmginfo, hitgroup)
     -- Spawn a unique decal from headshots, based on source code
     if hitgroup == HITGROUP_HEAD or hitgroup == 8 then
-        self.BloodDecal = "VJ_PARR1_Brains"
+        self.BloodDecal = "VJ_ParR1_Brains"
     else
-        self.BloodDecal = (self.VJ_PARR2_NPC and "VJ_PARR2_Blood_Red") or "VJ_PARR1_Blood_Red"
+        self.BloodDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red"
     end
 end
 
@@ -1108,7 +1108,7 @@ function ENT:OnDamaged(dmginfo, hitgroup, status)
                 rico:SetOrigin(dmginfo:GetDamagePosition())
                 rico:SetScale(4) -- Size
                 rico:SetMagnitude(2) -- Effect type | 1 = Animated | 2 = Basic
-                util.Effect("VJ_PARR_Rico", rico)
+                util.Effect("VJ_ParR_Rico", rico)
             else
                 self.HasBloodParticle = true
             end
@@ -1128,7 +1128,7 @@ function ENT:OnDamaged(dmginfo, hitgroup, status)
                 local hideTime = math_rand(self.CombatDamageResponse_CoverTime.a, self.CombatDamageResponse_CoverTime.b)
                 self:PlayAnim(ACT_GET_DOWN_CROUCH, true, false, false, 0, {OnFinish = function(interrupted, anim)
                     local anim = self:PlayAnim(self.AnimTbl_TakingCover, false, hideTime)
-                    timer.Create("VJ_PARR_CrouchStand" .. self:EntIndex(), hideTime - 0.5, 1, function()
+                    timer.Create("VJ_ParR_CrouchStand" .. self:EntIndex(), hideTime - 0.5, 1, function()
                         if IsValid(self) and !self.Dead then
                             local curAct = self:GetSequenceActivity(self:GetIdealSequence())
                             if (curAct == ACT_CROUCHIDLE or curAct == ACT_TWITCH) then
@@ -1165,7 +1165,7 @@ end
 function ENT:OnDeath(dmginfo, hitgroup, status)
     if status == "Init" then
         if GetConVar("vj_hlr1_corpse_static"):GetInt() == 1 and VJ_CVAR_AI_ENABLED and self.HasDeathAnimation then
-            if GetConVar("VJ_PARR_DropWeapon"):GetInt() == 0 then self.DropWeaponOnDeath = false end
+            if GetConVar("VJ_ParR_DropWeapon"):GetInt() == 0 then self.DropWeaponOnDeath = false end
             self.DeathAnimationDecreaseLengthAmount = -1
             self.DeathCorpseEntityClass = "prop_vj_animatable"
             VJ.HLR_StaticCorpseCheck(self)
@@ -1200,7 +1200,7 @@ function ENT:OnDeath(dmginfo, hitgroup, status)
         -- Remove the weapon body groups and other objects
         if self.DropWeaponOnDeath then self:SetBodygroup(self.Soldier_WepBG, self.Soldier_WepBGRemove) end
         -- Reset the blood decals to default if hit in head
-        self.BloodDecal = (self.VJ_PARR2_NPC and "VJ_PARR2_Blood_Red") or "VJ_PARR1_Blood_Red"
+        self.BloodDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red"
         -- Fix for if blood particles were disabled from taking damage to armor
         self.HasBloodParticle = true
     end
@@ -1223,12 +1223,12 @@ function ENT:HandleGibOnDeath(dmginfo, hitgroup)
         util.Effect("bloodspray", effectData)
         util.Effect("bloodspray", effectData)
     end
-    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib1.mdl", {CollisionDecal = (self.VJ_PARR2_NPC and "VJ_PARR2_Blood_Red") or "VJ_PARR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 0, 40))})
-    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib2.mdl", {CollisionDecal = (self.VJ_PARR2_NPC and "VJ_PARR2_Blood_Red") or "VJ_PARR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 1, 40))})
-    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib3.mdl", {CollisionDecal = (self.VJ_PARR2_NPC and "VJ_PARR2_Blood_Red") or "VJ_PARR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(1, 0, 40))})
-    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib4.mdl", {CollisionDecal = (self.VJ_PARR2_NPC and "VJ_PARR2_Blood_Red") or "VJ_PARR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 2, 40))})
-    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib5.mdl", {CollisionDecal = (self.VJ_PARR2_NPC and "VJ_PARR2_Blood_Red") or "VJ_PARR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(2, 0, 40))})
-    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib6.mdl", {CollisionDecal = (self.VJ_PARR2_NPC and "VJ_PARR2_Blood_Red") or "VJ_PARR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 3, 40))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib1.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 0, 40))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib2.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 1, 40))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib3.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(1, 0, 40))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib4.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 2, 40))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib5.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(2, 0, 40))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib6.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 3, 40))})
     self:PlaySoundSystem("Gib", "vj_parr/par1/shared/bodysplat.wav")
     return true, {AllowSound = false}
 end
@@ -1247,7 +1247,7 @@ function ENT:OnCreateDeathCorpse(dmginfo, hitgroup, corpse)
             //activator:PrintMessage(HUD_PRINTTALK, "Picked up ammo.")
         end
     end*/
-    VJ.HLR_ApplyCorpseSystem(self, corpse, gibs, {CollisionSound = gibsCollideSd, ExpSound = "vj_parr/par1/shared/bodysplat.wav", SplatDecal = "VJ_PARR1_Blood_Red_Large"})
+    VJ.HLR_ApplyCorpseSystem(self, corpse, gibs, {CollisionSound = gibsCollideSd, ExpSound = "vj_parr/par1/shared/bodysplat.wav", SplatDecal = "VJ_ParR1_Blood_Red_Large"})
 end
 
 function ENT:OnFootstepSound(moveType, sdFile)

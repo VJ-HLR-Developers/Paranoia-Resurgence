@@ -24,8 +24,8 @@ SWEP.WorldModelOffsetParams = {
 SWEP.Primary.Damage = 12
 SWEP.Primary.ClipSize = 30
 SWEP.Primary.Ammo = "SMG1"
-SWEP.Primary.Sound = "VJ.PARR1_AKS.Single"
-SWEP.Primary.TracerType = "VJ_PARR_Tracer"
+SWEP.Primary.Sound = "VJ.ParR1_AKS.Single"
+SWEP.Primary.TracerType = "VJ_ParR_Tracer"
 SWEP.PrimaryEffects_ShellType = "RifleShellEject"
 SWEP.PrimaryEffects_MuzzleFlash = false
 SWEP.DryFireSound = "vj_hlr/gsrc/wep/dryfire1.wav"
@@ -52,16 +52,16 @@ function SWEP:Init()
             local ownerMDL = owner:GetModel()
             if ownerMDL == "models/vj_parr/par1/early/v1/soldier_alpha.mdl" then
                 self.WorldModel = "models/vj_parr/par1/weapons/early/w_aks.mdl"
-                self.Primary.Sound = "VJ.PARR1_AKS_Sup.Single"
+                self.Primary.Sound = "VJ.ParR1_AKS_Sup.Single"
             elseif ownerMDL == "models/vj_parr/par1/savior/soldier_alpha.mdl" then
-                self.Primary.Sound = "VJ.PARR1_AKS_Savior.Single"
+                self.Primary.Sound = "VJ.ParR1_AKS_Savior.Single"
             end
         end
     end)
 end
 
 function SWEP:DoImpactEffect(tr, damageType)
-    return VJ.PARR1_Effect_Impact(tr)
+    return VJ.ParR1_Effect_Impact(tr)
 end
 
 function SWEP:OnDrawWorldModel()

@@ -20,7 +20,7 @@ ENT.BecomeEnemyToPlayer = 2
 ENT.HasOnPlayerSight = true
 
 ENT.SoundTbl_Breath = "vj_parr/par1/tanks/motor_loop.wav"
-ENT.SoundTbl_Death = "VJ.PARR1_Explosion.Single"
+ENT.SoundTbl_Death = "VJ.ParR1_Explosion.Single"
 
 ENT.MainSoundPitch = VJ.SET(95, 105)
 
@@ -36,7 +36,7 @@ ENT.Tank_GunnerENT = "npc_vj_hlrpar1_rus_btr90_gun"
 ENT.Tank_CollisionBoundSize = 60
 ENT.Tank_CollisionBoundUp = 90
 ENT.Tank_DeathDriverCorpse = {"models/vj_parr/par1/soldier.mdl", "models/vj_parr/par1/early/v1/soldier.mdl", "models/vj_parr/par1/early/v2/soldier.mdl"}
-ENT.Tank_DeathDecal = "VJ_PARR1_Scorch"
+ENT.Tank_DeathDecal = "VJ_ParR1_Scorch"
 
 -- Custom
 ENT.BTR_HasSpawnedSoldiers = false
@@ -160,10 +160,10 @@ function ENT:Tank_OnThink()
                 else
                     local ene = self.EnemyData.Target
                     for i = 1, 6 do
-                        local pickSoldier = VJ.PICK((self.VJ_PARR2_NPC and soldierList2) or soldierList)
+                        local pickSoldier = VJ.PICK((self.VJ_ParR2_NPC and soldierList2) or soldierList)
                         local soldierClass = pickSoldier
                         if math_random(1, 5) == 1 then -- 20% for spetsnaz to spawn
-                            soldierClass = VJ.PICK((self.VJ_PARR2_NPC and spetsnazList2) or spetsnazList)
+                            soldierClass = VJ.PICK((self.VJ_ParR2_NPC and spetsnazList2) or spetsnazList)
                         else
                             soldierClass = pickSoldier
                         end
@@ -175,7 +175,7 @@ function ENT:Tank_OnThink()
                         local myUp = self:GetUp()
                         local pos = myPos + myForward * (i <= 2 and -160 or (i <= 4 and -220 or -290)) + myRight * opSide + myUp * 5
                         local pos2 = myPos + myForward * (i <= 2 and -180 or (i <= 4 and -240 or -310)) + myRight * opSide + myUp * 5
-                        soldier:SetPos((self.VJ_PARR2_NPC and pos2) or pos)
+                        soldier:SetPos((self.VJ_ParR2_NPC and pos2) or pos)
                         soldier:SetAngles(Angle(0, self:GetAngles().y + 180, 0))
                         soldier.VJ_NPC_Class = self.VJ_NPC_Class
                         soldier.AlliedWithPlayerAllies = self.AlliedWithPlayerAllies
@@ -227,7 +227,7 @@ function ENT:Tank_OnInitialDeath(dmginfo, hitgroup)
                 util.ScreenShake(myPos, 100, 200, 1, 2500)
 
                 local spr = ents.Create("env_sprite")
-                spr:SetKeyValue("model", (self.VJ_PARR2_NPC and "vj_parr/sprites/fexplo.vmt") or "vj_parr/sprites/zerogxplode.vmt")
+                spr:SetKeyValue("model", (self.VJ_ParR2_NPC and "vj_parr/sprites/fexplo.vmt") or "vj_parr/sprites/zerogxplode.vmt")
                 spr:SetKeyValue("GlowProxySize", "2.0")
                 spr:SetKeyValue("HDRColorScale", "1.0")
                 spr:SetKeyValue("renderfx", "14")
@@ -236,21 +236,21 @@ function ENT:Tank_OnInitialDeath(dmginfo, hitgroup)
                 spr:SetKeyValue("disablereceiveshadows", "0")
                 spr:SetKeyValue("mindxlevel", "0")
                 spr:SetKeyValue("maxdxlevel", "0")
-                spr:SetKeyValue("framerate", (self.VJ_PARR2_NPC and "20.0") or "15.0")
+                spr:SetKeyValue("framerate", (self.VJ_ParR2_NPC and "20.0") or "15.0")
                 spr:SetKeyValue("spawnflags", "0")
                 spr:SetKeyValue("scale", "2")
-                if self.VJ_PARR2_NPC then
+                if self.VJ_ParR2_NPC then
                     spr:SetPos(myPos + myForward * 25 + expPos)
                 else
                     spr:SetPos(myPos + myForward * 30 + expPos)
                 end
                 spr:Spawn()
-                spr:Fire("Kill", nil, (self.VJ_PARR2_NPC and 1.5) or 0.9)
+                spr:Fire("Kill", nil, (self.VJ_ParR2_NPC and 1.5) or 0.9)
 
                 local expLight = ents.Create("light_dynamic")
                 expLight:SetKeyValue("brightness", "4")
                 expLight:SetKeyValue("distance", "300")
-                if self.VJ_PARR2_NPC then
+                if self.VJ_ParR2_NPC then
                     expLight:SetPos(myPos + myForward * 25 + expPos)
                 else
                     expLight:SetPos(myPos + myForward * 30 + expPos)
@@ -274,7 +274,7 @@ function ENT:Tank_OnInitialDeath(dmginfo, hitgroup)
             VJ.EmitSound(self, "vj_parr/par1/weapons/debris3.wav", 100)
 
             local spr = ents.Create("env_sprite")
-            spr:SetKeyValue("model", (self.VJ_PARR2_NPC and "vj_parr/sprites/fexplo.vmt") or "vj_parr/sprites/zerogxplode.vmt")
+            spr:SetKeyValue("model", (self.VJ_ParR2_NPC and "vj_parr/sprites/fexplo.vmt") or "vj_parr/sprites/zerogxplode.vmt")
             spr:SetKeyValue("GlowProxySize", "2.0")
             spr:SetKeyValue("HDRColorScale", "1.0")
             spr:SetKeyValue("renderfx", "14")
@@ -283,21 +283,21 @@ function ENT:Tank_OnInitialDeath(dmginfo, hitgroup)
             spr:SetKeyValue("disablereceiveshadows", "0")
             spr:SetKeyValue("mindxlevel", "0")
             spr:SetKeyValue("maxdxlevel", "0")
-            spr:SetKeyValue("framerate", (self.VJ_PARR2_NPC and "20.0") or "15.0")
+            spr:SetKeyValue("framerate", (self.VJ_ParR2_NPC and "20.0") or "15.0")
             spr:SetKeyValue("spawnflags", "0")
             spr:SetKeyValue("scale", "2")
-            if self.VJ_PARR2_NPC then
+            if self.VJ_ParR2_NPC then
                 spr:SetPos(myPos + myForward * 25 + expPos)
             else
                 spr:SetPos(myPos + myForward * 30 + expPos)
             end
             spr:Spawn()
-            spr:Fire("Kill", nil, (self.VJ_PARR2_NPC and 1.5) or 0.9)
+            spr:Fire("Kill", nil, (self.VJ_ParR2_NPC and 1.5) or 0.9)
 
             local expLight = ents.Create("light_dynamic")
             expLight:SetKeyValue("brightness", "4")
             expLight:SetKeyValue("distance", "300")
-            if self.VJ_PARR2_NPC then
+            if self.VJ_ParR2_NPC then
                 expLight:SetPos(myPos + myForward * 25 + expPos)
             else
                 expLight:SetPos(myPos + myForward * 30 + expPos)
@@ -320,7 +320,7 @@ function ENT:OnDamaged(dmginfo, hitgroup, status)
         rico:SetOrigin(dmginfo:GetDamagePosition())
         rico:SetScale(5) -- Size
         rico:SetMagnitude(math_random(1, 2)) -- Effect type | 1 = Animated | 2 = Basic
-        util.Effect("VJ_PARR_Rico", rico)
+        util.Effect("VJ_ParR_Rico", rico)
     end
     self.BaseClass.OnDamaged(self, dmginfo, hitgroup, status)
 end
@@ -364,7 +364,7 @@ function ENT:Tank_OnDeathCorpse(dmginfo, hitgroup, corpse, status, statusData)
         local myForward = self:GetForward()
         local myUp = self:GetUp()
         VJ.EmitSound(self, self.SoundTbl_Death)
-        if self.VJ_PARR2_NPC then
+        if self.VJ_ParR2_NPC then
             util.BlastDamage(self, self, myPos + myForward * 35 + myUp * 70, 200, 10)
         else
             util.BlastDamage(self, self, myPos + myForward * 30 + myUp * 70, 200, 10)
@@ -390,7 +390,7 @@ function ENT:Tank_OnDeathCorpse(dmginfo, hitgroup, corpse, status, statusData)
         end
 
         local spr = ents.Create("env_sprite")
-        spr:SetKeyValue("model", (self.VJ_PARR2_NPC and "vj_parr/sprites/fexplo.vmt") or "vj_parr/sprites/zerogxplode.vmt")
+        spr:SetKeyValue("model", (self.VJ_ParR2_NPC and "vj_parr/sprites/fexplo.vmt") or "vj_parr/sprites/zerogxplode.vmt")
         spr:SetKeyValue("GlowProxySize", "2.0")
         spr:SetKeyValue("HDRColorScale", "1.0")
         spr:SetKeyValue("renderfx", "14")
@@ -399,21 +399,21 @@ function ENT:Tank_OnDeathCorpse(dmginfo, hitgroup, corpse, status, statusData)
         spr:SetKeyValue("disablereceiveshadows", "0")
         spr:SetKeyValue("mindxlevel", "0")
         spr:SetKeyValue("maxdxlevel", "0")
-        spr:SetKeyValue("framerate", (self.VJ_PARR2_NPC and "20.0") or "15.0")
+        spr:SetKeyValue("framerate", (self.VJ_ParR2_NPC and "20.0") or "15.0")
         spr:SetKeyValue("spawnflags", "0")
         spr:SetKeyValue("scale", "2")
-        if self.VJ_PARR2_NPC then
+        if self.VJ_ParR2_NPC then
             spr:SetPos(myPos + myForward * 25 + myUp * 125)
         else
             spr:SetPos(myPos + myForward * 30 + myUp * 125)
         end
         spr:Spawn()
-        spr:Fire("Kill", nil, (self.VJ_PARR2_NPC and 1.5) or 0.9)
+        spr:Fire("Kill", nil, (self.VJ_ParR2_NPC and 1.5) or 0.9)
 
         local expLight = ents.Create("light_dynamic")
         expLight:SetKeyValue("brightness", "4")
         expLight:SetKeyValue("distance", "300")
-        if self.VJ_PARR2_NPC then
+        if self.VJ_ParR2_NPC then
             expLight:SetPos(myPos + myForward * 25 + myUp * 125)
         else
             expLight:SetPos(myPos + myForward * 30 + myUp * 125)
@@ -437,7 +437,7 @@ function ENT:Tank_OnDeathCorpse(dmginfo, hitgroup, corpse, status, statusData)
         fireSpr:SetKeyValue("framerate", "10.0")
         fireSpr:SetKeyValue("spawnflags", "0")
         fireSpr:SetKeyValue("scale", "2")
-        if self.VJ_PARR2_NPC then
+        if self.VJ_ParR2_NPC then
             fireSpr:SetPos(myPos + myForward * 25 + myUp * 125)
         else
             fireSpr:SetPos(myPos + myForward * 35 + myUp * 125)

@@ -25,8 +25,8 @@ SWEP.WorldModelOffsetParams = {
 SWEP.Primary.Damage = 12
 SWEP.Primary.ClipSize = 30
 SWEP.Primary.Ammo = "SMG1"
-SWEP.Primary.Sound = "VJ.PARR2_VAL.Single"
-SWEP.Primary.TracerType = "VJ_PARR_Tracer"
+SWEP.Primary.Sound = "VJ.ParR2_VAL.Single"
+SWEP.Primary.TracerType = "VJ_ParR_Tracer"
 SWEP.PrimaryEffects_ShellType = "ShellEject"
 SWEP.PrimaryEffects_MuzzleFlash = false
 SWEP.DryFireSound = "vj_hlr/gsrc/wep/dryfire1.wav"
@@ -52,7 +52,7 @@ function SWEP:Init()
 end
 
 function SWEP:DoImpactEffect(tr, damageType)
-    return VJ.PARR2_Effect_Impact(tr)
+    return VJ.ParR2_Effect_Impact(tr)
 end
 
 function SWEP:OnDrawWorldModel()

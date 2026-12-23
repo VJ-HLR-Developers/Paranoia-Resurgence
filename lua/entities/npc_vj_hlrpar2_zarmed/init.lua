@@ -58,7 +58,7 @@ function ENT:TranslateActivity(act)
 end
 
 function ENT:DoImpactEffect(tr, damageType)
-    return VJ.PARR2_Effect_Impact(tr)
+    return VJ.ParR2_Effect_Impact(tr)
 end
 
 local baseOnKilledEnemy = ENT.OnKilledEnemy
@@ -84,7 +84,7 @@ function ENT:DeathShoot()
             Src = attMuz.Pos,
             Dir = attMuz.Ang:Forward(),
             Spread = Vector(spread, spread, 0),
-            TracerName = "VJ_PARR_Tracer",
+            TracerName = "VJ_ParR_Tracer",
             Damage = self.ScaleByDifficulty(self, wep.Primary.Damage),
             Force = 5,
             AmmoType = "SMG1"

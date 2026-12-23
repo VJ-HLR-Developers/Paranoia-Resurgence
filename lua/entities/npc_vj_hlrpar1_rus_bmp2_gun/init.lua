@@ -12,7 +12,7 @@ ENT.HasDeathCorpse = false
 -- Tank Base
 ENT.Tank_SoundTbl_Turning = "vj_parr/par1/tanks/turretrot1.wav"
 ENT.Tank_SoundTbl_ReloadShell = "vj_hlr/gsrc/npc/tanks/25mm_reload.wav"
-ENT.Tank_SoundTbl_FireShell = "VJ.PARR1_Cannon.Single"
+ENT.Tank_SoundTbl_FireShell = "VJ.ParR1_Cannon.Single"
 
 local vecBullet = Vector(117, 0, 10)
 ENT.Tank_Shell_SpawnPos = vecBullet
@@ -74,14 +74,14 @@ function ENT:Tank_OnFireShell(status, statusData)
                 Dir = (ene:GetPos() + ene:OBBCenter()) - pos,
                 Src = pos,
                 Spread = Vector(math_rand(-50, 50), math_rand(-50, 50), 0),
-                TracerName = "VJ_PARR_Tracer_Large",
+                TracerName = "VJ_ParR_Tracer_Large",
                 Callback = function(attack, tr, dmginfo)
                     local hitPos = tr.HitPos
                     local hitNorm = tr.HitNormal
                     VJ.ApplyRadiusDamage(self, self, hitPos, 50, 30, DMG_BLAST, true, true, {Force = 100})
-                    util.Decal("VJ_PARR1_Scorch", hitPos + hitNorm, hitPos - hitNorm)
+                    util.Decal("VJ_ParR1_Scorch", hitPos + hitNorm, hitPos - hitNorm)
 
-                    sound.Play("VJ.PARR1_Explosion.Single", hitPos, 70, 100, 1)
+                    sound.Play("VJ.ParR1_Explosion.Single", hitPos, 70, 100, 1)
                     sound.Play("vj_parr/par1/weapons/debris3.wav", hitPos, 70, 100, 1)
 
                     local spr = ents.Create("env_sprite")
@@ -133,7 +133,7 @@ function ENT:Tank_OnThinkActive()
                 Dir = (ene:GetPos() + ene:OBBCenter() - att.Pos):Angle():Forward(),
                 Spread = bulletSpread,
                 Tracer = 1,
-                TracerName = "VJ_PARR_Tracer",
+                TracerName = "VJ_ParR_Tracer",
                 Force = 3,
                 Damage = self:ScaleByDifficulty(12),
                 AmmoType = "SMG",
@@ -141,7 +141,7 @@ function ENT:Tank_OnThinkActive()
                     self:DoImpactEffect(tr, damageType)
                 end
             })
-            VJ.EmitSound(self, "VJ.PARR1_MG.Single")
+            VJ.EmitSound(self, "VJ.ParR1_MG.Single")
             self:FireFX()
             self.BMP_NextMGT = curTime + 0.06
         end
@@ -194,5 +194,5 @@ function ENT:Reload()
 end
 
 function ENT:DoImpactEffect(tr, damageType)
-    return VJ.PARR1_Effect_Impact(tr)
+    return VJ.ParR1_Effect_Impact(tr)
 end

@@ -29,9 +29,9 @@ SWEP.Primary.Damage = 10
 SWEP.Primary.NumberOfShots = 6
 SWEP.Primary.ClipSize = 8
 SWEP.Primary.Ammo = "Buckshot"
-SWEP.Primary.Sound = "VJ.PARR1_SPAS12.Single"
+SWEP.Primary.Sound = "VJ.ParR1_SPAS12.Single"
 SWEP.PrimaryEffects_ShellType = "ShotgunShellEject"
-SWEP.Primary.TracerType = "VJ_PARR_Tracer"
+SWEP.Primary.TracerType = "VJ_ParR_Tracer"
 SWEP.PrimaryEffects_MuzzleFlash = false
 SWEP.DryFireSound = "vj_hlr/gsrc/wep/dryfire1.wav"
 
@@ -54,7 +54,7 @@ function SWEP:Init()
 end
 
 function SWEP:DoImpactEffect(tr, damageType)
-    return VJ.PARR1_Effect_Impact(tr)
+    return VJ.ParR1_Effect_Impact(tr)
 end
 
 function SWEP:OnDrawWorldModel()

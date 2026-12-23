@@ -19,9 +19,9 @@ if !SERVER then return end
 
 ENT.Model = "models/vj_parr/par2/weapons/w_grenade.mdl"
 ENT.RadiusDamage = 100
-ENT.CollisionDecal = "VJ_PARR2_Scorch"
+ENT.CollisionDecal = "VJ_ParR2_Scorch"
 ENT.SoundTbl_OnCollide = {"vj_parr/par1/weapons/grenade_hit1.wav", "vj_parr/par1/weapons/grenade_hit2.wav", "vj_parr/par1/weapons/grenade_hit3.wav"}
-ENT.SoundTbl_OnRemove = "VJ.PARR2_Explosion.Single"
+ENT.SoundTbl_OnRemove = "VJ.ParR2_Explosion.Single"
 ENT.OnRemoveSoundLevel = 100
 
 function ENT:OnCollision(data, phys)

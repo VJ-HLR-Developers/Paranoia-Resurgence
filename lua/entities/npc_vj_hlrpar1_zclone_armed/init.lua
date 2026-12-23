@@ -79,7 +79,7 @@ function ENT:FireFX()
 end
 
 function ENT:DoImpactEffect(tr, damageType)
-    return VJ.PARR1_Effect_Impact(tr)
+    return VJ.ParR1_Effect_Impact(tr)
 end
 
 function ENT:OnRangeAttack(status, enemy)
@@ -93,12 +93,12 @@ function ENT:OnRangeAttackExecute(status, enemy, projectile)
         local attPos = self:GetAttachment(self:LookupAttachment("muzzle")).Pos
         local aimPos = (self:GetAimPosition(enemy, attPos, 0) - attPos):Angle():Forward()
         local spread = self.GetAimSpread(self, enemy, aimPos, 1)
-        VJ.EmitSound(self, "VJ.PARR1_APS.Single")
+        VJ.EmitSound(self, "VJ.ParR1_APS.Single")
         self:FireBullets({
             Src = attPos,
             Dir = aimPos,
             Spread = Vector(spread, spread, 0),
-            TracerName = "VJ_PARR_Tracer",
+            TracerName = "VJ_ParR_Tracer",
             Damage = self:ScaleByDifficulty(5),
             Force = 5,
             AmmoType = "Pistol"

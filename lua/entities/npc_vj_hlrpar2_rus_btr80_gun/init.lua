@@ -20,5 +20,5 @@ function ENT:Tank_Init() return end
 function ENT:Tank_OnThinkActive() return end
 
 function ENT:DoImpactEffect(tr, damageType)
-    return VJ.PARR2_Effect_Impact(tr)
+    return VJ.ParR2_Effect_Impact(tr)
 end

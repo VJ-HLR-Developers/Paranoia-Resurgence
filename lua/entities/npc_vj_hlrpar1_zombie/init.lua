@@ -16,7 +16,7 @@ ENT.ControllerParams = {
 
 ENT.BloodColor = VJ.BLOOD_COLOR_RED
 ENT.BloodParticle = "vj_parr1_blood_red"
-ENT.BloodDecal = "VJ_PARR1_Blood_Red"
+ENT.BloodDecal = "VJ_ParR1_Blood_Red"
 ENT.HasBloodPool = false
 ENT.VJ_NPC_Class = {"CLASS_ZOMBIE"}
 
@@ -125,7 +125,7 @@ function ENT:OnInput(key, activator, caller, data)
     end
     if key == "melee" or key == "melee_both" then
         if IsValid(self.Zombie_DoorEnt) then
-            VJ.EmitSound(self, (self.VJ_PARR2_NPC and doorPound2) or doorPound, 75, 100)
+            VJ.EmitSound(self, (self.VJ_ParR2_NPC and doorPound2) or doorPound, 75, 100)
             local doorDmg = self.MeleeAttackDamage
             local door = self.Zombie_DoorEnt
             if door.doorHP == nil then
@@ -143,7 +143,7 @@ function ENT:OnInput(key, activator, caller, data)
 end
 
 function ENT:PreInit()
-    if GetConVar("VJ_PARR_Zombie_BreakDoors"):GetInt() == 1 then
+    if GetConVar("VJ_ParR_Zombie_BreakDoors"):GetInt() == 1 then
         self.CanOpenDoors = false
     end
 end
@@ -260,7 +260,7 @@ end
 
 function ENT:Controller_Initialize(ply, controlEnt)
     ply:ChatPrint("E: Use")
-    if GetConVar("VJ_PARR_Zombie_BreakDoors"):GetInt() == 1 then ply:ChatPrint("DUCK: Attack Door") end
+    if GetConVar("VJ_ParR_Zombie_BreakDoors"):GetInt() == 1 then ply:ChatPrint("DUCK: Attack Door") end
     function controlEnt:OnThink()
         local myNPC = self:GetNPC()
         local myCamMode = self:GetCameraMode()
@@ -287,7 +287,7 @@ function ENT:OnKeyPressed(ply, key)
 end
 
 function ENT:OnThinkActive()
-    if GetConVar("VJ_PARR_Zombie_BreakDoors"):GetInt() == 0 then return end
+    if GetConVar("VJ_ParR_Zombie_BreakDoors"):GetInt() == 0 then return end
     if self.Dead or self.Flinching or self:GetState() == VJ_STATE_ONLY_ANIMATION_NOATTACK then self.Zombie_DoorEnt = NULL return end
     if !IsValid(self.Zombie_DoorEnt) and !self.Zombie_AttackingDoor and ((!self.VJ_Controlled) or (self.VJ_Controlled and self.VJ_Controller:GetPlayer():KeyDown(IN_DUCK))) then
         for _, v in pairs(ents.FindInSphere(self:GetPos(), 35)) do
@@ -365,10 +365,10 @@ local sciFemaleList = {["npc_vj_hlrpar1_sci_fem"] = true, ["npc_vj_hlrpar1_pauli
 local spetsnazList = {["npc_vj_hlrpar1_rus_alpha"] = true, ["npc_vj_hlrpar1_rus_alpha_savior"] = true, ["npc_vj_hlrpar1_rus_alpha_v1"] = true, ["npc_vj_hlrpar1_rus_alpha_v2"] = true, ["npc_vj_hlrpar1_rus_alpha_offd"] = true, ["npc_vj_hlrpar1_rus_alpha_offd_v1"] = true, ["npc_vj_hlrpar1_rus_alpha_offd_v2"] = true, ["npc_vj_hlrpar2_rus_alpha"] = true, ["npc_vj_hlrpar2_rus_alpha_v1"] = true, ["npc_vj_hlrpar2_rus_alpha_v2"] = true}
 --
 function ENT:OnKilledEnemy(ent, inflictor, wasLast)
-    if GetConVar("VJ_PARR_Zombie_Infection"):GetInt() == 0 then return end
+    if GetConVar("VJ_ParR_Zombie_Infection"):GetInt() == 0 then return end
     if ent.LNR_InfectedVictim or ent.GOTDR_InfectedVictim or ent.NMRIHR_InfectedVictim or ent.CNCR_InfectedVictim or ent.ZPS_InfectedVictim or ent.OSZ_InfectedVictim then return end
     if ent.VJ_ID_Undead or ent.IsVJBaseSNPC_Creature or (ent.IsVJBaseSNPC_Human and ent.BloodColor != VJ.BLOOD_COLOR_RED) or (self.IsVJBaseSNPC_Human and self.WeaponAttackState != VJ.WEP_ATTACK_STATE_NONE) or (self.AttackType != VJ.ATTACK_TYPE_MELEE and self.AttackType != VJ.ATTACK_TYPE_LEAP) or (self.AttackType == VJ.ATTACK_TYPE_RANGE and self.Zombie_Type == 5) then return end
-    if math_random(1, GetConVar("VJ_PARR_Zombie_InfectionChance"):GetInt()) == 1 and (ent:LookupBone("Bip01 Pelvis") or ent:LookupBone("Bip02 Pelvis") or ent:LookupBone("bip01_pelvis") or ent:LookupBone("unnamed002") or ent:LookupBone("ValveBiped.Bip01_Pelvis")) then
+    if math_random(1, GetConVar("VJ_ParR_Zombie_InfectionChance"):GetInt()) == 1 and (ent:LookupBone("Bip01 Pelvis") or ent:LookupBone("Bip02 Pelvis") or ent:LookupBone("bip01_pelvis") or ent:LookupBone("unnamed002") or ent:LookupBone("ValveBiped.Bip01_Pelvis")) then
         local findPos = ent:GetPos()
         local findMDL = ent:GetModel()
         timer.Simple(0, function()
@@ -465,9 +465,9 @@ end
 function ENT:OnBleed(dmginfo, hitgroup)
     -- Spawn a unique decal from headshots, based on source code
     if hitgroup == HITGROUP_HEAD then
-        self.BloodDecal = "VJ_PARR1_Brains"
+        self.BloodDecal = "VJ_ParR1_Brains"
     else
-        self.BloodDecal = (self.VJ_PARR2_NPC and "VJ_PARR2_Blood_Red") or "VJ_PARR1_Blood_Red"
+        self.BloodDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red"
     end
 end
 
@@ -501,7 +501,7 @@ end
 function ENT:OnDeath(dmginfo, hitgroup, status)
     if status == "Init" then
         if GetConVar("vj_hlr1_corpse_static"):GetInt() == 1 and VJ_CVAR_AI_ENABLED and self.HasDeathAnimation then
-            if GetConVar("VJ_PARR_DropWeapon"):GetInt() == 0 then self.DropWeaponOnDeath = false self.Zombie_DropPistol = false end
+            if GetConVar("VJ_ParR_DropWeapon"):GetInt() == 0 then self.DropWeaponOnDeath = false self.Zombie_DropPistol = false end
             self.DeathAnimationDecreaseLengthAmount = -1
             self.DeathCorpseEntityClass = "prop_vj_animatable"
             VJ.HLR_StaticCorpseCheck(self)
@@ -524,7 +524,7 @@ function ENT:OnDeath(dmginfo, hitgroup, status)
         end
     elseif status == "Finish" then
         -- Reset the blood decals to default if hit in head
-        self.BloodDecal = (self.VJ_PARR2_NPC and "VJ_PARR2_Blood_Red") or "VJ_PARR1_Blood_Red"
+        self.BloodDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red"
     end
 end
 
@@ -544,12 +544,12 @@ function ENT:HandleGibOnDeath(dmginfo, hitgroup)
         util.Effect("bloodspray", effectData)
         util.Effect("bloodspray", effectData)
     end
-    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib1.mdl", {CollisionDecal = (self.VJ_PARR2_NPC and "VJ_PARR2_Blood_Red") or "VJ_PARR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 0, 40))})
-    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib2.mdl", {CollisionDecal = (self.VJ_PARR2_NPC and "VJ_PARR2_Blood_Red") or "VJ_PARR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 1, 40))})
-    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib3.mdl", {CollisionDecal = (self.VJ_PARR2_NPC and "VJ_PARR2_Blood_Red") or "VJ_PARR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(1, 0, 40))})
-    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib4.mdl", {CollisionDecal = (self.VJ_PARR2_NPC and "VJ_PARR2_Blood_Red") or "VJ_PARR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 2, 40))})
-    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib5.mdl", {CollisionDecal = (self.VJ_PARR2_NPC and "VJ_PARR2_Blood_Red") or "VJ_PARR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(2, 0, 40))})
-    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib6.mdl", {CollisionDecal = (self.VJ_PARR2_NPC and "VJ_PARR2_Blood_Red") or "VJ_PARR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 3, 40))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib1.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 0, 40))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib2.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 1, 40))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib3.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(1, 0, 40))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib4.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 2, 40))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib5.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(2, 0, 40))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib6.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 3, 40))})
     self:PlaySoundSystem("Gib", "vj_parr/par1/shared/bodysplat.wav")
     return true, {AllowSound = false}
 end
@@ -557,7 +557,7 @@ end
 local gibs = {"models/vj_parr/par1/gibs/hgib1.mdl", "models/vj_parr/par1/gibs/hgib2.mdl", "models/vj_parr/par1/gibs/hgib3.mdl", "models/vj_parr/par1/gibs/hgib4.mdl", "models/vj_parr/par1/gibs/hgib5.mdl", "models/vj_parr/par1/gibs/hgib6.mdl"}
 --
 function ENT:OnCreateDeathCorpse(dmginfo, hitgroup, corpse)
-    VJ.HLR_ApplyCorpseSystem(self, corpse, gibs, {CollisionSound = gibsCollideSd, ExpSound = "vj_parr/par1/shared/bodysplat.wav", SplatDecal = "VJ_PARR1_Blood_Red_Large"})
+    VJ.HLR_ApplyCorpseSystem(self, corpse, gibs, {CollisionSound = gibsCollideSd, ExpSound = "vj_parr/par1/shared/bodysplat.wav", SplatDecal = "VJ_ParR1_Blood_Red_Large"})
 end
 
 function ENT:OnFootstepSound(moveType, sdFile)
@@ -572,8 +572,8 @@ function ENT:BreakDoor(door)
     local doorPos = door:GetPos()
     local doorAng = door:GetAngles()
     if IsValid(door) and doorEnts[door:GetClass()] then
-        //VJ.EmitSound(door, (self.VJ_PARR2_NPC and doorPound2) or doorPound, 75, 100)
-        VJ.EmitSound(door, (self.VJ_PARR2_NPC and doorBreak2) or doorBreak, 75, 100)
+        //VJ.EmitSound(door, (self.VJ_ParR2_NPC and doorPound2) or doorPound, 75, 100)
+        VJ.EmitSound(door, (self.VJ_ParR2_NPC and doorBreak2) or doorBreak, 75, 100)
         ParticleEffect("door_pound_core", doorPos, doorAng, nil)
         ParticleEffect("door_explosion_chunks", doorPos, doorAng, nil)
         local doorGib = ents.Create("prop_physics")

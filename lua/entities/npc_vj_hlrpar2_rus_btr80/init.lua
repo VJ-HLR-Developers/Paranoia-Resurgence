@@ -9,11 +9,11 @@ include("shared.lua")
 ENT.Model = "models/vj_parr/par2/elb_btr80.mdl"
 
 ENT.SoundTbl_Breath = "vj_parr/par2/tanks/elb_engine_loop.wav"
-ENT.SoundTbl_Death = "VJ.PARR2_Explosion.Single"
+ENT.SoundTbl_Death = "VJ.ParR2_Explosion.Single"
 
 ENT.Tank_GunnerENT = "npc_vj_hlrpar2_rus_btr80_gun"
 ENT.Tank_DeathDriverCorpse = {"models/vj_parr/par2/soldier.mdl", "models/vj_parr/par2/early/v1/soldier.mdl"}
-ENT.Tank_DeathDecal = "VJ_PARR2_Scorch"
+ENT.Tank_DeathDecal = "VJ_ParR2_Scorch"
 
 function ENT:Tank_Init()
     self.SoundTbl_Idle = {

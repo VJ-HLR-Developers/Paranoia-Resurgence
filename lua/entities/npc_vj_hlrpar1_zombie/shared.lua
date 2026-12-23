@@ -7,5 +7,5 @@ ENT.Information = "Personnel infected by the R2D virus."
 ENT.Category = "Paranoia Resurgence"
 
 ENT.VJ_ID_Undead = true
-ENT.VJ_PARR1_NPC = true
-ENT.VJ_PARR_Zombie = true
+ENT.VJ_ParR1_NPC = true
+ENT.VJ_ParR_Zombie = true

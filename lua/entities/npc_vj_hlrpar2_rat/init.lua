@@ -9,4 +9,4 @@ include("shared.lua")
 ENT.Model = "models/vj_parr/par2/krisa.mdl"
 ENT.ControllerParams.FirstP_Bone = "bip01_head"
 ENT.BloodParticle = "vj_parr2_blood_red"
-ENT.BloodDecal = "VJ_PARR2_Blood_Red"
+ENT.BloodDecal = "VJ_ParR2_Blood_Red"

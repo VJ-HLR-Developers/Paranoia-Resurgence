@@ -198,12 +198,12 @@ function ENT:OnThinkAttack(isAttacking, enemy)
             Src = att.Pos,
             Dir = (enemy:GetPos() + enemy:OBBCenter() - att.Pos):Angle():Forward(),
             Spread = bulletSpread,
-            TracerName = "VJ_PARR_Tracer",
+            TracerName = "VJ_ParR_Tracer",
             Force = 3,
             Damage = self:ScaleByDifficulty(12),
             AmmoType = "HelicopterGun"
         })
-        VJ.EmitSound(self, "VJ.PARR1_Turret.Single", 120, 100, 1, CHAN_WEAPON)
+        VJ.EmitSound(self, "VJ.ParR1_Turret.Single", 120, 100, 1, CHAN_WEAPON)
 
         local muz = ents.Create("env_sprite")
         muz:SetKeyValue("model", "vj_parr/sprites/muzzleflash1.vmt")
@@ -248,7 +248,7 @@ function ENT:OnThinkAttack(isAttacking, enemy)
 end
 
 function ENT:DoImpactEffect(tr, damageType)
-    return VJ.PARR1_Effect_Impact(tr)
+    return VJ.ParR1_Effect_Impact(tr)
 end
 
 local vec = Vector()
@@ -273,7 +273,7 @@ function ENT:OnDamaged(dmginfo, hitgroup, status)
             rico:SetOrigin(dmginfo:GetDamagePosition())
             rico:SetScale(4) -- Size
             rico:SetMagnitude(math_random(1, 2)) -- Effect type | 1 = Animated | 2 = Basic
-            util.Effect("VJ_PARR1_Rico", rico)
+            util.Effect("VJ_ParR1_Rico", rico)
         end
     elseif status == "PostDamage" then
         if self.Heli_SmokeStatus == 2 then return end
@@ -343,7 +343,7 @@ function ENT:OnDeath(dmginfo, hitgroup, status)
 
         util.BlastDamage(self, self, expPos, 300, 100)
         util.ScreenShake(expPos, 100, 200, 1, 2500)
-        VJ.EmitSound(self, "VJ.PARR1_Explosion.Single")
+        VJ.EmitSound(self, "VJ.ParR1_Explosion.Single")
 
         -- Spawn a animated model of the helicopter that explodes constantly and gets destroyed when it collides with something
         -- Based on source code
@@ -407,7 +407,7 @@ function ENT:OnDeath(dmginfo, hitgroup, status)
 
                 util.BlastDamage(self, self, expPos2, 300, 100)
                 util.ScreenShake(expPos2, 100, 200, 1, 2500)
-                VJ.EmitSound(self, "VJ.PARR1_Explosion.Single")
+                VJ.EmitSound(self, "VJ.ParR1_Explosion.Single")
             end
 
             self:NextThink(curTime)

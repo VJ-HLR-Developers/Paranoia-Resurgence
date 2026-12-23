@@ -20,7 +20,7 @@ ENT.BecomeEnemyToPlayer = 2
 ENT.HasOnPlayerSight = true
 
 ENT.SoundTbl_Breath = "vj_parr/par1/tanks/tankidle1.wav"
-ENT.SoundTbl_Death = "VJ.PARR1_Explosion.Single"
+ENT.SoundTbl_Death = "VJ.ParR1_Explosion.Single"
 
 ENT.MainSoundPitch = VJ.SET(95, 105)
 
@@ -33,7 +33,7 @@ ENT.Tank_GunnerENT = "npc_vj_hlrpar1_rus_bmp2_gun"
 ENT.Tank_CollisionBoundSize = 70
 ENT.Tank_CollisionBoundUp = 75
 ENT.Tank_DeathDriverCorpse = {"models/vj_parr/par1/soldier.mdl", "models/vj_parr/par1/early/v1/soldier.mdl", "models/vj_parr/par1/early/v2/soldier.mdl"}
-ENT.Tank_DeathDecal = "VJ_PARR1_Scorch"
+ENT.Tank_DeathDecal = "VJ_ParR1_Scorch"
 
 local soldierList = {
     "npc_vj_hlrpar1_rus_gru",
@@ -298,7 +298,7 @@ function ENT:OnDamaged(dmginfo, hitgroup, status)
         rico:SetOrigin(dmginfo:GetDamagePosition())
         rico:SetScale(5) -- Size
         rico:SetMagnitude(math_random(1, 2)) -- Effect type | 1 = Animated | 2 = Basic
-        util.Effect("VJ_PARR_Rico", rico)
+        util.Effect("VJ_ParR_Rico", rico)
     end
     self.BaseClass.OnDamaged(self, dmginfo, hitgroup, status)
 end

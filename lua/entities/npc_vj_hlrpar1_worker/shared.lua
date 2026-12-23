@@ -7,4 +7,4 @@ ENT.Information = "Civilian personnel of the Udarnik Industrial Complex."
 ENT.Category = "Paranoia Resurgence"
 
 ENT.VJ_ID_Civilian = true
-ENT.VJ_PARR1_NPC = true
+ENT.VJ_ParR1_NPC = true

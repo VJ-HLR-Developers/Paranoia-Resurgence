@@ -170,13 +170,13 @@ function ENT:OnRangeAttackExecute(status, enemy, projectile)
         local spread = self.GetAimSpread(self, enemy, aimPos, 1)
         self.PKM_Ammo = self.PKM_Ammo - 1
         if self.PKM_Ammo <= 0 then self:Reload() end
-        VJ.EmitSound(self, (self.VJ_PARR2_NPC and "VJ.PARR2_PKM.Single") or "VJ.PARR1_PKM.Single")
+        VJ.EmitSound(self, (self.VJ_ParR2_NPC and "VJ.ParR2_PKM.Single") or "VJ.ParR1_PKM.Single")
         self:FireBullets({
             Attacker = self.PKM_Gunners,
             Src = attPos,
             Dir = aimPos,
             Spread = Vector(spread, spread, 0),
-            TracerName = "VJ_PARR_Tracer",
+            TracerName = "VJ_ParR_Tracer",
             Damage = self:ScaleByDifficulty(12),
             Force = 5,
             AmmoType = "SMG",
@@ -199,7 +199,7 @@ function ENT:FireFX()
     util.Effect("RifleShellEject", effectData, true, true)
 
     local muz = ents.Create("env_sprite")
-    muz:SetKeyValue("model", (self.VJ_PARR2_NPC and "vj_parr/sprites/muzzleflash2.vmt") or "vj_parr/sprites/muzzleflash1.vmt")
+    muz:SetKeyValue("model", (self.VJ_ParR2_NPC and "vj_parr/sprites/muzzleflash2.vmt") or "vj_parr/sprites/muzzleflash1.vmt")
     muz:SetKeyValue("scale", "" .. math_rand(0.3, 0.5))
     muz:SetKeyValue("GlowProxySize", "2.0") -- Size of the glow to be rendered for visibility testing.
     muz:SetKeyValue("HDRColorScale", "1.0")
@@ -234,10 +234,10 @@ function ENT:Reload()
         self.PKM_Reload = true
         self:PlayAnim(ACT_RANGE_ATTACK1, true, false)
         self:RemoveAllGestures()
-        VJ.EmitSound(self, (self.VJ_PARR2_NPC and "vj_parr/par2/weapons/pkm/pkm_boxout.wav") or "vj_parr/par1/weapons/pkm/pkm_boxout.wav", 60, 100)
+        VJ.EmitSound(self, (self.VJ_ParR2_NPC and "vj_parr/par2/weapons/pkm/pkm_boxout.wav") or "vj_parr/par1/weapons/pkm/pkm_boxout.wav", 60, 100)
     end
-    timer.Simple(1.5, function() if IsValid(self) then VJ.EmitSound(self, (self.VJ_PARR2_NPC and "vj_parr/par2/weapons/pkm/pkm_boxin.wav") or "vj_parr/par1/weapons/pkm/pkm_boxin.wav", 60, 100) end end)
-    timer.Simple(2.5, function() if IsValid(self) then VJ.EmitSound(self, (self.VJ_PARR2_NPC and "vj_parr/par2/weapons/pkm/pkm_slideback1.wav") or "vj_parr/par1/weapons/pkm/pkm_slideback1.wav", 60, 100) end end)
+    timer.Simple(1.5, function() if IsValid(self) then VJ.EmitSound(self, (self.VJ_ParR2_NPC and "vj_parr/par2/weapons/pkm/pkm_boxin.wav") or "vj_parr/par1/weapons/pkm/pkm_boxin.wav", 60, 100) end end)
+    timer.Simple(2.5, function() if IsValid(self) then VJ.EmitSound(self, (self.VJ_ParR2_NPC and "vj_parr/par2/weapons/pkm/pkm_slideback1.wav") or "vj_parr/par1/weapons/pkm/pkm_slideback1.wav", 60, 100) end end)
     timer.Simple(VJ.AnimDuration(self, ACT_RANGE_ATTACK1) + 3, function()
         if IsValid(self) and self.PKM_Reload and !self.Dead then
             self.PKM_Reload = false
@@ -247,7 +247,7 @@ function ENT:Reload()
 end
 
 function ENT:DoImpactEffect(tr, damageType)
-    return (self.VJ_PARR2_NPC and VJ.PARR2_Effect_Impact(tr)) or VJ.PARR1_Effect_Impact(tr)
+    return (self.VJ_ParR2_NPC and VJ.ParR2_Effect_Impact(tr)) or VJ.ParR1_Effect_Impact(tr)
 end
 
 local vec = Vector()
@@ -258,7 +258,7 @@ function ENT:OnDamaged(dmginfo, hitgroup, status)
         rico:SetOrigin(dmginfo:GetDamagePosition())
         rico:SetScale(4) -- Size
         rico:SetMagnitude(2) -- Effect type | 1 = Animated | 2 = Basic
-        util.Effect("VJ_PARR_Rico", rico)
+        util.Effect("VJ_ParR_Rico", rico)
     end
 end
 

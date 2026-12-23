@@ -6,4 +6,4 @@ ENT.Contact = "http://steamcommunity.com/groups/vrejgaming"
 ENT.Information = "Cloned replicants from the genetic engineering project."
 ENT.Category = "Paranoia Resurgence"
 
-ENT.VJ_PARR_Clone = true
+ENT.VJ_ParR_Clone = true
