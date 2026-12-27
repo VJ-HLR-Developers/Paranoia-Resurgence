@@ -160,6 +160,10 @@ function ENT:Zombie_Voice()
             "vj_parr/par1/zombie/zo_attack1.wav",
             "vj_parr/par1/zombie/zo_attack2.wav"
         }
+        self.SoundTbl_LeapAttackJump = {
+            "vj_parr/par1/zombie/zo_attack1.wav",
+            "vj_parr/par1/zombie/zo_attack2.wav"
+        }
         self.SoundTbl_Death = {
             "vj_parr/par1/zombie/zo_pain1.wav",
             "vj_parr/par1/zombie/zo_pain2.wav"
@@ -175,6 +179,10 @@ function ENT:Zombie_Voice()
             "vj_parr/par1/zombie/savior/zo_alert30.wav"
         }
         self.SoundTbl_BeforeMeleeAttack = {
+            "vj_parr/par1/zombie/savior/zo_attack1.wav",
+            "vj_parr/par1/zombie/savior/zo_attack2.wav"
+        }
+        self.SoundTbl_LeapAttackJump = {
             "vj_parr/par1/zombie/savior/zo_attack1.wav",
             "vj_parr/par1/zombie/savior/zo_attack2.wav"
         }

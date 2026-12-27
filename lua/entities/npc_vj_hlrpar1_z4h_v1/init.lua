@@ -7,3 +7,4 @@ include("shared.lua")
     without the prior written consent of the author, unless otherwise indicated for stand-alone materials.
 -----------------------------------------------*/
 ENT.Model = "models/vj_parr/par1/early/v1/zombie.mdl"
+ENT.HasLeapAttack = true
