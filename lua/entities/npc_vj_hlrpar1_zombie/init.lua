@@ -478,22 +478,15 @@ function ENT:OnDamaged(dmginfo, hitgroup, status)
         if dmginfo:IsDamageType(DMG_NERVEGAS) then
             dmginfo:SetDamage(0)
         end
-    elseif status == "PreDamage" and self.Zombie_Buffed then
+    elseif status == "PreDamage" then
         -- Take 30% of bullet damage, based on source code
-        if dmginfo:IsBulletDamage() then
+        if self.Zombie_Buffed and dmginfo:IsBulletDamage() then
             dmginfo:ScaleDamage(0.3)
         end
-    end
-end
-
-function ENT:OnFlinch(dmginfo, hitgroup, status)
-    if status == "Init" then
-        if dmginfo:GetDamage() > 30 and VJ.AnimExists(self, ACT_BIG_FLINCH) then
-            self.FlinchChance = 6
-            self.AnimTbl_Flinch = ACT_BIG_FLINCH
-        else
-            self.FlinchChance = 14
-            self.AnimTbl_Flinch = ACT_SMALL_FLINCH
+        if VJ.AnimExists(self, ACT_BIG_FLINCH) then
+            local hvyDmg = dmginfo:GetDamage() > 30
+            self.FlinchChance = hvyDmg and 6 or 14
+            self.AnimTbl_Flinch = hvyDmg and ACT_BIG_FLINCH or ACT_SMALL_FLINCH
         end
     end
 end
