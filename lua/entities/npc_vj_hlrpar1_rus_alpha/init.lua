@@ -1121,8 +1121,8 @@ function ENT:OnDamaged(dmginfo, hitgroup, status)
         end
     elseif status == "PreDamage" and VJ.AnimExists(self, ACT_BIG_FLINCH) then
         local hvyDmg = dmginfo:GetDamage() > 30
-        self.FlinchChance = hvyDmg and 6 or 14
-        self.AnimTbl_Flinch = hvyDmg and ACT_BIG_FLINCH or ACT_SMALL_FLINCH
+        self.FlinchChance = (hvyDmg and 6) or 14
+        self.AnimTbl_Flinch = (hvyDmg and ACT_BIG_FLINCH) or ACT_SMALL_FLINCH
         -- Modified cover mechanic to play transition anims
     elseif status == "PostDamage" and !self.PKM_Gunner and VJ.AnimExists(self, ACT_GET_DOWN_CROUCH) and VJ.AnimExists(self, ACT_GET_UP_STAND) then
         local curTime = CurTime()

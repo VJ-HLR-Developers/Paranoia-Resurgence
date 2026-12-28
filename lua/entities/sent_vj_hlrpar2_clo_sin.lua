@@ -19,5 +19,5 @@ local entsList = {
     "npc_vj_hlrpar2_clone_v1"
 }
 ENT.EntitiesToSpawn = {
-    {SpawnPosition = Vector(0, 0, 10), Entities = entsList},
+    {SpawnPosition = Vector(0, 0, 10), Entities = entsList}
 }
