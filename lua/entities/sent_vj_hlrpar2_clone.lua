@@ -1,0 +1,24 @@
+/*-----------------------------------------------
+    *** Copyright (c) 2012-2026 by DrVrej, All rights reserved. ***
+    No parts of this code or any of its contents may be reproduced, copied, modified or adapted,
+    without the prior written consent of the author, unless otherwise indicated for stand-alone materials.
+-----------------------------------------------*/
+AddCSLuaFile()
+
+ENT.Base = "obj_vj_spawner_base"
+ENT.Type = "anim"
+ENT.PrintName = "Random Clone"
+ENT.Author = "Darkborn"
+ENT.Contact = "http://steamcommunity.com/groups/vrejgaming"
+ENT.Category = "Paranoia Resurgence"
+--------------------------------------------------------------------------------
+if !SERVER then return end
+
+ENT.SingleSpawner = true
+local entsList = {
+    "npc_vj_hlrpar2_clone",
+    "npc_vj_hlrpar2_clone_v1"
+}
+ENT.EntitiesToSpawn = {
+    {SpawnPosition = Vector(0, 0, 10), Entities = entsList}
+}

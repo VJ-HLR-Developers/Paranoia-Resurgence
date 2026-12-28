@@ -39,5 +39,5 @@ ENT.EntitiesToSpawn = {
     {SpawnPosition = Vector(50, 50, 10), Entities = entsList},
     {SpawnPosition = Vector(50, -50, 10), Entities = entsList},
     {SpawnPosition = Vector(-50, 50, 10), Entities = entsList},
-    {SpawnPosition = Vector(-50, -50, 10), Entities = entsList},
+    {SpawnPosition = Vector(-50, -50, 10), Entities = entsList}
 }
