@@ -235,7 +235,8 @@ local wepIgnore = {
     ["weapon_empty_hands"] = true,
     ["gmod_hands"] = true,
     ["weapon_fists"] = true,
-    ["weapon_bsmod_punch"] = true
+    ["weapon_bsmod_punch"] = true,
+    ["sligwolf_weapon_hands"] = true
 }
 --
 function ENT:OnMeleeAttackExecute(status, ent, isProp)
