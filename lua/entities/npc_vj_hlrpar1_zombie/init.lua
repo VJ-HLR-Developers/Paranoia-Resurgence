@@ -365,6 +365,28 @@ function ENT:MeleeAttackTraceDirection()
     return self:GetForward()
 end
 
+local wepIgnore = {
+    ["weapon_physgun"] = true,
+    ["gmod_tool"] = true,
+    ["gmod_camera"] = true,
+    ["weapon_hands"] = true,
+    ["weapon_empty_hands"] = true,
+    ["gmod_hands"] = true,
+    ["weapon_fists"] = true,
+    ["weapon_bsmod_punch"] = true
+}
+--
+function ENT:OnMeleeAttackExecute(status, ent, isProp)
+    if GetConVar("VJ_ParR_Zombie_Disarm"):GetInt() == 0 then return end
+    if status == "PreDamage" && ent:IsPlayer() then
+        local wep = ent:GetActiveWeapon()
+        if IsValid(wep) && !wepIgnore[wep:GetClass()] && math_random(1, 5) == 1 then
+            local vel = ent:GetForward() * 150 + ent:GetUp() * 150
+            ent:DropWeapon(wep, nil, vel)
+        end
+    end
+end
+
 local colorRed = VJ.Color2Byte(Color(130, 19, 10))
 local cloneList = {["npc_vj_hlrpar1_clone"] = true, ["npc_vj_hlrpar1_clo_v1"] = true, ["npc_vj_hlrpar1_clo_heavy"] = true, ["npc_vj_hlrpar1_clo_heavy_v1"] = true, ["npc_vj_hlrpar2_clone"] = true, ["npc_vj_hlrpar2_clone_v1"] = true}
 local sciList = {["npc_vj_hlrpar1_scientist"] = true, ["npc_vj_hlrpar2_pirogov_v1"] = true}

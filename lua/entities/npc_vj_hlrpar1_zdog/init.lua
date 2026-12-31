@@ -223,6 +223,32 @@ function ENT:OnAlert(ent)
     end
 end
 
+function ENT:MeleeAttackKnockbackVelocity(ent)
+    return self:GetForward() * 55 + self:GetUp() * 255
+end
+
+local wepIgnore = {
+    ["weapon_physgun"] = true,
+    ["gmod_tool"] = true,
+    ["gmod_camera"] = true,
+    ["weapon_hands"] = true,
+    ["weapon_empty_hands"] = true,
+    ["gmod_hands"] = true,
+    ["weapon_fists"] = true,
+    ["weapon_bsmod_punch"] = true
+}
+--
+function ENT:OnMeleeAttackExecute(status, ent, isProp)
+    if GetConVar("VJ_ParR_Zombie_Disarm"):GetInt() == 0 then return end
+    if status == "PreDamage" && ent:IsPlayer() then
+        local wep = ent:GetActiveWeapon()
+        if IsValid(wep) && !wepIgnore[wep:GetClass()] && math_random(1, 5) == 1 then
+            local vel = ent:GetForward() * 150 + ent:GetUp() * 150
+            ent:DropWeapon(wep, nil, vel)
+        end
+    end
+end
+
 function ENT:RangeAttackProjPos(projectile)
     return self:GetAttachment(self:LookupAttachment("mouth")).Pos
 end
@@ -244,10 +270,6 @@ function ENT:OnRangeAttackExecute(status, enemy, projectile)
             "vj_parr/par1/bullchicken/bc_spithit2.wav"
         }
     end
-end
-
-function ENT:MeleeAttackKnockbackVelocity(ent)
-    return self:GetForward() * 55 + self:GetUp() * 255
 end
 
 local colorRed = VJ.Color2Byte(Color(130, 19, 10))
