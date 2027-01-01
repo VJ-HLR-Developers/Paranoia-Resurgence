@@ -114,12 +114,12 @@ function ENT:HandleGibOnDeath(dmginfo, hitgroup)
         util.Effect("bloodspray", effectData)
         util.Effect("bloodspray", effectData)
     end
-    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib1.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 0, 20))})
-    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib2.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 1, 20))})
-    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib3.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(1, 0, 20))})
-    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib4.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 2, 20))})
-    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib5.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(2, 0, 20))})
-    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib6.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 3, 20))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/zgib1.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 0, 20))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/zgib2.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 1, 20))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/zgib3.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(1, 0, 20))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/zgib4.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 2, 20))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/zgib5.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(2, 0, 20))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/zgib6.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 3, 20))})
     self:PlaySoundSystem("Gib", "vj_parr/par1/shared/bodysplat.wav")
     return true, {AllowSound = false}
 end

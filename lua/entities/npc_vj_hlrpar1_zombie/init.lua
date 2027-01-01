@@ -35,7 +35,7 @@ ENT.AnimTbl_Death = {ACT_DIEBACKWARD, ACT_DIEFORWARD, ACT_DIESIMPLE}
 
 -- Sounds
 ENT.DisableFootStepSoundTimer = true
-//ENT.HasBreathSound = false
+ENT.HasBreathSound = false
 ENT.HasExtraMeleeAttackSounds = true
 
 ENT.SoundTbl_FootStep = {"vj_parr/par1/shared/npc_step1.wav", "vj_parr/par1/shared/npc_step2.wav", "vj_parr/par1/shared/npc_step3.wav", "vj_parr/par1/shared/npc_step4.wav"}
@@ -65,7 +65,7 @@ local doorEnts = {
 }
 local woodSd = {"vj_parr/par1/player/pl_wood_scr1.wav", "vj_parr/par1/player/pl_wood_scr2.wav", "vj_parr/par1/player/pl_wood_scr3.wav", "vj_parr/par1/player/pl_wood_scr4.wav"}
 
-//local math_clamp = math.Clamp
+local math_clamp = math.Clamp
 local math_random = math.random
 local string_lower = string.lower
 local string_find = string.find
@@ -568,17 +568,17 @@ function ENT:HandleGibOnDeath(dmginfo, hitgroup)
         util.Effect("bloodspray", effectData)
         util.Effect("bloodspray", effectData)
     end
-    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib1.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 0, 40))})
-    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib2.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 1, 40))})
-    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib3.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(1, 0, 40))})
-    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib4.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 2, 40))})
-    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib5.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(2, 0, 40))})
-    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/hgib6.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 3, 40))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/zgib1.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 0, 40))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/zgib2.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 1, 40))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/zgib3.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(1, 0, 40))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/zgib4.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 2, 40))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/zgib5.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(2, 0, 40))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_parr/par1/gibs/zgib6.mdl", {CollisionDecal = (self.VJ_ParR2_NPC and "VJ_ParR2_Blood_Red") or "VJ_ParR1_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 3, 40))})
     self:PlaySoundSystem("Gib", "vj_parr/par1/shared/bodysplat.wav")
     return true, {AllowSound = false}
 end
 
-local gibs = {"models/vj_parr/par1/gibs/hgib1.mdl", "models/vj_parr/par1/gibs/hgib2.mdl", "models/vj_parr/par1/gibs/hgib3.mdl", "models/vj_parr/par1/gibs/hgib4.mdl", "models/vj_parr/par1/gibs/hgib5.mdl", "models/vj_parr/par1/gibs/hgib6.mdl"}
+local gibs = {"models/vj_parr/par1/gibs/zgib1.mdl", "models/vj_parr/par1/gibs/zgib2.mdl", "models/vj_parr/par1/gibs/zgib3.mdl", "models/vj_parr/par1/gibs/zgib4.mdl", "models/vj_parr/par1/gibs/zgib5.mdl", "models/vj_parr/par1/gibs/zgib6.mdl"}
 --
 function ENT:OnCreateDeathCorpse(dmginfo, hitgroup, corpse)
     VJ.HLR_ApplyCorpseSystem(self, corpse, gibs, {CollisionSound = gibsCollideSd, ExpSound = "vj_parr/par1/shared/bodysplat.wav", SplatDecal = "VJ_ParR1_Blood_Red_Large"})
@@ -621,14 +621,14 @@ function ENT:BreakDoor(door)
     end
 end
 
-/*local vecZ50 = Vector(0, 0, -50)
-local isZombieFlesh = {zombieflesh = true}
+local vecZ50 = Vector(0, 0, -50)
+local validMatTypes = {bloodyflesh = true, flesh = true, player = true}
 --
 function ENT:OnEat(status, statusData)
     if status == "CheckFood" then
-        -- Only look for red-blooded corpses + ignore corpses that have zombieflesh as the surfaceprop
+        -- Only look for food with the listed surfaceprop types
         local physObj = statusData.owner:GetPhysicsObject()
-        return IsValid(physObj) and !isZombieFlesh[physObj:GetMaterial()]
+        return true and IsValid(physObj) and validMatTypes[physObj:GetMaterial()]
     elseif status == "BeginEating" then
         self.AnimationTranslations[ACT_IDLE] = ACT_IDLE_RELAXED -- Eating animation
         return select(2, self:PlayAnim(ACT_ARM, true, false))
@@ -665,4 +665,4 @@ function ENT:OnEat(status, statusData)
         end
     end
     return 0
-end*/
+end

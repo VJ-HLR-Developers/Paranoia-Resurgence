@@ -26,6 +26,6 @@ function ENT:Zombie_Init()
             end
         end)
     end
-    //self.CanEat = true
+    self.CanEat = true
     self:SetBodygroup(1, math_random(0, 1))
 end
