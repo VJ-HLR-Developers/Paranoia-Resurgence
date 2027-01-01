@@ -71,7 +71,8 @@ local gunnerClo = {
     "npc_vj_hlrpar1_clo_heavy",
     "npc_vj_hlrpar1_clo_heavy_v1",
     "npc_vj_hlrpar1_clone",
-    "npc_vj_hlrpar1_clo_v1"
+    "npc_vj_hlrpar1_clo_v1",
+    "npc_vj_hlrpar1_clo_v2"
 }
 local gunnerSab = {
     "npc_vj_hlrpar1_saboteur",

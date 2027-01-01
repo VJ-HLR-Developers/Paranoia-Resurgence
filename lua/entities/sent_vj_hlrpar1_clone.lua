@@ -18,6 +18,7 @@ ENT.SingleSpawner = true
 local entsList = {
     "npc_vj_hlrpar1_clone",
     "npc_vj_hlrpar1_clo_v1",
+    "npc_vj_hlrpar1_clo_v2",
     "npc_vj_hlrpar1_clo_heavy:5",
     "npc_vj_hlrpar1_clo_heavy_v1:5"
 }

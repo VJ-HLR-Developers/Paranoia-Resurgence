@@ -42,7 +42,7 @@ local validModels = {
     ["models/vj_parr/par1/terror.mdl"] = true,
     ["models/vj_parr/par1/cut/terror_shahid.mdl"] = true,
     ["models/vj_parr/par1/early/v1/soldier_clon_heavy.mdl"] = true,
-    ["models/vj_parr/par1/early/v1/soldier_colba.mdl"] = true,
+    ["models/vj_parr/par1/cut/soldier_colba.mdl"] = true,
     ["models/vj_parr/par1/early/v1/terror_old.mdl"] = true
 }
 SWEP.Reload_Start = "vj_parr/par1/weapons/pkm/pkm_boxout.wav"

@@ -74,6 +74,7 @@ VJ.AddNPC("Clone Heavy Soldier (V1)", "npc_vj_hlrpar1_clo_heavy_v1", spawnCatego
 VJ.AddNPC("Clone PKM Emplacement", "npc_vj_hlrpar1_clo_pkm", spawnCategory, {SubCategory = subCategory})
 VJ.AddNPC("Clone Soldier", "npc_vj_hlrpar1_clone", spawnCategory, {SubCategory = subCategory})
 VJ.AddNPC("Clone Soldier (V1)", "npc_vj_hlrpar1_clo_v1", spawnCategory, {SubCategory = subCategory})
+VJ.AddNPC("Clone Soldier (V2)", "npc_vj_hlrpar1_clo_v2", spawnCategory, {SubCategory = subCategory})
 -- Zombies
 subCategory = "Zombies"
 VJ.AddNPC("Zombie", "npc_vj_hlrpar1_zombie", spawnCategory, {SubCategory = subCategory})

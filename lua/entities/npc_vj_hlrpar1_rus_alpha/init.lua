@@ -480,7 +480,7 @@ function ENT:Soldier_Setup()
         else
             self:SetBodygroup(self.Soldier_WepBG, 0)
         end
-    elseif myMDL == "models/vj_parr/par1/early/v1/soldier_colba.mdl" then
+    elseif myMDL == "models/vj_parr/par1/cut/soldier_colba.mdl" then
         self.Soldier_Type = 3
         self.Soldier_WepBG = 1
         self.Soldier_WepBGRemove = 2
