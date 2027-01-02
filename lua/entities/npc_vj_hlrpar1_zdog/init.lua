@@ -39,14 +39,19 @@ ENT.LimitChaseDistance_Max = "UseRangeDistance"
 ENT.LimitChaseDistance_Min = "UseRangeDistance"
 
 ENT.CanTurnWhileMoving = false
+ENT.CanEat = true
+ENT.EatCooldown = 5
+
 ENT.CanFlinch = true
 ENT.AnimTbl_Flinch = ACT_SMALL_FLINCH
 
 ENT.HasDeathAnimation = true
 ENT.AnimTbl_Death = {ACT_DIESIMPLE, ACT_DIEFORWARD}
 ENT.DisableFootStepSoundTimer = true
+ENT.HasBreathSound = false
 
 ENT.SoundTbl_FootStep = {"vj_parr/par1/player/pl_wood_scr1.wav", "vj_parr/par1/player/pl_wood_scr2.wav", "vj_parr/par1/player/pl_wood_scr3.wav", "vj_parr/par1/player/pl_wood_scr4.wav"}
+ENT.SoundTbl_Breath = "vj_parr/par2/shared/hungrysoldier.wav"
 ENT.SoundTbl_Alert = {"vj_parr/par1/bullchicken/bc_idle1.wav", "vj_parr/par1/bullchicken/bc_idle2.wav", "vj_parr/par1/bullchicken/bc_idle2.wav", "vj_parr/par1/bullchicken/bc_idle3.wav", "vj_parr/par1/bullchicken/bc_idle4.wav"}
 ENT.SoundTbl_BeforeMeleeAttack = {"vj_parr/par1/bullchicken/bc_attackgrowl.wav", "vj_parr/par1/bullchicken/bc_attackgrowl2.wav", "vj_parr/par1/bullchicken/bc_attackgrowl3.wav"}
 ENT.SoundTbl_MeleeAttack = {"vj_parr/par1/bullchicken/bc_bite1.wav", "vj_parr/par1/bullchicken/bc_bite2.wav", "vj_parr/par1/bullchicken/bc_bite3.wav"}
@@ -63,12 +68,15 @@ ENT.Zombie_NextDoorAttackAnimT = 0
 ENT.Zombie_DoorEnt = NULL
 ENT.Brain_Ent = NULL
 
+local ACT_EAT;
+
 local doorEnts = {
     prop_door = true,
     prop_door_rotating = true,
     func_door = true,
     func_door_rotating = true
 }
+local math_clamp = math.Clamp
 local math_random = math.random
 
 local doorPound = {"vj_parr/par1/shared/metal1.wav", "vj_parr/par1/shared/metal2.wav", "vj_parr/par1/shared/metal3.wav", "vj_parr/par1/shared/metal4.wav"}
@@ -132,6 +140,8 @@ function ENT:Init()
             end
         end
     end)
+
+    ACT_EAT = util.GetActivityIDByName("ACT_EAT")
 
     self:SetCollisionBounds(Vector(30, 30, 44), Vector(-30, -30, 0))
     self:SetSurroundingBounds(Vector(80, 80, 150), Vector(-80, -80, 0))
@@ -475,4 +485,46 @@ function ENT:BreakDoor(door)
         SafeRemoveEntityDelayed(doorGib, 30)
         door:Remove()
     end
+end
+
+local vecZ50 = Vector(0, 0, -50)
+local validMatTypes = {bloodyflesh = true, flesh = true, player = true}
+--
+function ENT:OnEat(status, statusData)
+    if status == "CheckFood" then
+        -- Only look for food with the listed surfaceprop types
+        local physObj = statusData.owner:GetPhysicsObject()
+        return true and IsValid(physObj) and validMatTypes[physObj:GetMaterial()]
+    elseif status == "BeginEating" then
+        self.AnimationTranslations[ACT_IDLE] = ACT_EAT -- Eating animation
+    elseif status == "Eat" then
+        self.HasBreathSound = true
+        -- Health changes
+        local food = self.EatingData.Target
+        local damage = 5 -- How much damage food will receive
+        local foodHP = food:Health() -- Food's health
+        local myHP = self:Health() -- NPC's current health
+        self:SetHealth(math_clamp(myHP + ((damage > foodHP and foodHP) or damage), myHP, self:GetMaxHealth() < myHP and myHP or self:GetMaxHealth())) -- Give health to the NPC
+        food:SetHealth(foodHP - damage) -- Decrease corpse health
+        -- Blood effects
+        local bloodData = food.BloodData
+        if bloodData then
+            local bloodPos = food:GetPos()
+            bloodPos:Add(food:OBBCenter())
+            local bloodParticle = VJ.PICK(bloodData.Particle)
+            if bloodParticle then
+                ParticleEffect(bloodParticle, bloodPos, self:GetAngles())
+            end
+            local bloodDecal = VJ.PICK(bloodData.Decal)
+            if bloodDecal then
+                local tr = util.TraceLine({start = bloodPos, endpos = bloodPos + vecZ50, filter = {food, self}})
+                util.Decal(bloodDecal, tr.HitPos + tr.HitNormal + Vector(math_random(-45, 45), math_random(-45, 45), 0), tr.HitPos - tr.HitNormal, food)
+            end
+        end
+        return 2 -- Eat every this seconds
+    elseif status == "StopEating" then
+        self.HasBreathSound = false
+        VJ.STOPSOUND(self.CurrentBreathSound)
+    end
+    return 0
 end
