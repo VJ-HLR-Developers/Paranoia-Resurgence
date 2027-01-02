@@ -424,7 +424,7 @@ function ENT:OnThinkActive()
 end
 
 function ENT:OnAlert(ent)
-    if self.VJ_Controlled or (self.Civilian_Type != 0 && self.Civilian_Type != 5) then return end
+    if self.VJ_Controlled or (self.Civilian_Type != 0 and self.Civilian_Type != 5) then return end
     if math_random(1, 2) == 1 and ent:GetPos():Distance(self:GetPos()) >= 300 then
         self:PlayAnim(ACT_FEAR_DISPLAY, true, false, true)
     end

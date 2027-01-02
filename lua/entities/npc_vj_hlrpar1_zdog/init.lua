@@ -251,9 +251,9 @@ local wepIgnore = {
 --
 function ENT:OnMeleeAttackExecute(status, ent, isProp)
     if GetConVar("VJ_ParR_Zombie_Disarm"):GetInt() == 0 then return end
-    if status == "PreDamage" && ent:IsPlayer() then
+    if status == "PreDamage" and ent:IsPlayer() then
         local wep = ent:GetActiveWeapon()
-        if IsValid(wep) && !wepIgnore[wep:GetClass()] && math_random(1, 5) == 1 then
+        if IsValid(wep) and !wepIgnore[wep:GetClass()] and math_random(1, 5) == 1 then
             local vel = ent:GetForward() * 150 + ent:GetUp() * 150
             ent:DropWeapon(wep, nil, vel)
         end
